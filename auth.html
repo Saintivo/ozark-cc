@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login - Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:20px}input{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #333;background:#121814;color:#fff}button{width:100%;padding:14px;background:#3ddc97;border:0;border-radius:8px;font-weight:700}</style></head>
+<body><h1>OZARK.CC</h1><p>Sign up required to shop.</p>
+<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<button onclick="signup()">Sign Up</button><br><br><button onclick="login()" style="background:#fff">Log In</button><p id="msg"></p>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+window.signup=async()=>{const {error}=await supabase.auth.signUp({email:email.value,password:pass.value});document.getElementById('msg').textContent=error?error.message:'Check email, then log in.'}
+window.login=async()=>{const {error}=await supabase.auth.signInWithPassword({email:email.value,password:pass.value});if(error)document.getElementById('msg').textContent=error.message;else location.href='index.html'}
+</script></body></html>
