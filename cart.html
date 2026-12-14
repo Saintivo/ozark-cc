@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cart - Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}button{width:100%;padding:14px;background:#3ddc97;border:0;border-radius:8px;font-weight:700;margin-top:12px}.row{background:#121814;padding:12px;border-radius:8px;margin-bottom:8px}</style></head>
+<body><a href="index.html" style="color:#3ddc97">Back</a><h1>Cart</h1><p>Balance: <b id="bal"></b></p><div id="list"></div><h2 id="total"></h2><button onclick="checkout()">Checkout With Balance</button><p id="msg"></p>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
+const cart=JSON.parse(localStorage.getItem('cart')||'[]');
+let total=cart.reduce((s,i)=>s+Number(i.price),0);
+document.getElementById('list').innerHTML=cart.map(c=>`<div class="row">${c.name} - $${c.price}</div>`).join('')||'Cart empty';
+document.getElementById('total').textContent='Total: $'+total.toFixed(2);
+const {data:prof}=await supabase.from('profiles').select('balance').eq('id',session.user.id).single(); document.getElementById('bal').textContent='$'+prof.balance.toFixed(2);
+window.checkout=async()=>{
+  if(cart.length===0) return alert('Cart empty');
+  if(prof.balance<total) return alert('Not enough balance. Go to Top Up.');
+  const {data:order}=await supabase.from('orders').insert({user_id:session.user.id,total:total,status:'completed'}).select().single();
+  for(let item of cart){ await supabase.from('order_items').insert({order_id:order.id,product_name:item.name,price:item.price,quantity:1}); }
+  await supabase.from('profiles').update({balance:prof.balance-total}).eq('id',session.user.id);
+  localStorage.removeItem('cart'); document.getElementById('msg').textContent='Order complete! Check Orders page.'; location.href='orders.html';
+}
+</script></body></html>
