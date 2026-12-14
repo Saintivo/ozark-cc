@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product - Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}img{width:100%;border-radius:12px}button{width:100%;padding:14px;background:#3ddc97;border:0;border-radius:8px;font-weight:700;margin-top:12px}</style></head>
+<body><a href="index.html" style="color:#3ddc97">Back</a><div id="p"></div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+const id=new URLSearchParams(location.search).get('id');
+const {data}=await supabase.from('products').select('*').eq('id',id).single();
+document.getElementById('p').innerHTML=`<img src="${data.image_url}"><h1>${data.name}</h1><p>${data.description||''}</p><h2>$${data.price}</h2><button onclick="add()">Add To Cart</button>`;
+window.add=()=>{let cart=JSON.parse(localStorage.getItem('cart')||'[]'); cart.push({id:data.id,name:data.name,price:data.price}); localStorage.setItem('cart',JSON.stringify(cart)); location.href='cart.html';}
+</script></body></html>
