@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orders - Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}.card{background:#121814;padding:14px;border-radius:12px;margin-bottom:12px}</style></head>
+<body><a href="index.html" style="color:#3ddc97">Back</a><h1>My Orders</h1><div id="list">Loading...</div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
+const {data}=await supabase.from('orders').select('*').eq('user_id',session.user.id).order('created_at',{ascending:false});
+document.getElementById('list').innerHTML=data.length?data.map(o=>`<div class="card"><b>Order $${o.total}</b><br>${new Date(o.created_at).toLocaleString()}<br>Status: ${o.status}</div>`).join(''):'No orders yet.';
+</script></body></html>
