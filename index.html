@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;margin:0}header{padding:16px;display:flex;justify-content:space-between}header a{color:#fff;text-decoration:none;margin-left:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.card{background:#121814;padding:12px;border-radius:12px}.card img{width:100%;border-radius:8px}.cats{padding:12px;display:flex;gap:8px;overflow-x:auto}.cats button{padding:10px 16px;border-radius:20px;border:1px solid #333;background:#121814;color:#fff}</style></head>
+<body><header><b>OZARK.CC</b><div><a href="cart.html">Cart</a><a href="orders.html">Orders</a><a href="topup.html">Top Up</a><a href="support.html">Support</a></div></header>
+<h2 style="padding:0 12px">Balance: <span id="bal">$0</span></h2>
+<div class="cats"><button onclick="loadCat('All')">All</button><button onclick="loadCat('Hoodies')">Hoodies</button><button onclick="loadCat('Tees')">Tees</button><button onclick="loadCat('Accessories')">Accessories</button></div>
+<div id="grid" class="grid"></div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
+const {data:prof}=await supabase.from('profiles').select('balance').eq('id',session.user.id).single(); if(prof) document.getElementById('bal').textContent='$'+prof.balance.toFixed(2);
+window.loadCat=async(cat)=>{
+  let q=supabase.from('products').select('*'); if(cat!=='All') q=q.eq('category',cat);
+  const {data}=await q; document.getElementById('grid').innerHTML=data.map(p=>`<div class="card" onclick="location.href='product.html?id=${p.id}'"><img src="${p.image_url}"><b>${p.name}</b><br>$${p.price}<br><small>${p.category}</small></div>`).join('');
+}
+loadCat('All');
+</script></body></html>
