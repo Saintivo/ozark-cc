@@ -4,7 +4,7 @@
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
-const ADMIN_EMAIL='YOUR_EMAIL_HERE';
+const ADMIN_EMAIL='Saintivo.Support@gmail.com';
 const {data:{session}}=await supabase.auth.getSession(); if(!session||session.user.email!==ADMIN_EMAIL){document.body.innerHTML='Not authorized'; throw new Error('no');}
 const {data}=await supabase.from('topups').select('*').eq('status','pending').order('created_at',{ascending:false});
 document.getElementById('list').innerHTML=data.length?data.map(t=>`<div class="card"><b>$${t.amount} - ${t.method}</b><br>User: ${t.user_email}<br>Sender: ${t.sender_name}<br>Note: ${t.note||''}<br><br><button style="background:#3ddc97" onclick="approve('${t.id}','${t.user_id}',${t.amount})">Approve</button><button style="background:#ff5555;color:#fff" onclick="reject('${t.id}')">Reject</button></div>`).join(''):'No pending.';
