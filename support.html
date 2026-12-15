@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support - Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}textarea{width:100%;height:120px;padding:12px;background:#121814;color:#fff;border-radius:8px}button{width:100%;padding:14px;background:#3ddc97;border:0;border-radius:8px;font-weight:700}</style></head>
+<body><a href="index.html" style="color:#3ddc97">Back</a><h1>Support</h1><p>Email us: support@ozark.cc</p><textarea id="msg" placeholder="What do you need help with? Include order total / Top Up amount if needed."></textarea><button onclick="send()">Send Ticket</button><p id="done"></p>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
+window.send=async()=>{await supabase.from('support_tickets').insert({user_id:session.user.id,user_email:session.user.email,message:document.getElementById('msg').value});document.getElementById('done').textContent='Ticket sent. We will email you.'}
+</script></body></html>
