@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top Up - Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}input,select{width:100%;padding:12px;margin:10px 0;border-radius:8px;background:#121814;color:#fff;border:1px solid #333}button{width:100%;padding:14px;background:#3ddc97;border:0;border-radius:8px;font-weight:700}.card{background:#121814;padding:14px;border-radius:12px}.paybtn{display:block;text-align:center;background:#000;color:#fff;padding:14px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:10px;border:1px solid #fff}.addr{word-break:break-all;background:#0a0f0b;padding:10px;border-radius:8px;margin-top:8px}</style></head>
+<body><a href="index.html" style="color:#3ddc97">Back</a><h1>Top Up</h1><p>Balance: <b id="bal"></b></p>
+<div class="card"><select id="method"><option value="cashapp">【entity-Cash App¦canonical_name=Cash App】 - Manual</option><option value="【entity-chime¦canonical_name=Chime】">【entity-Chime¦canonical_name=Chime】 - Manual</option><option value="sol">SOL - Manual</option><option value="btc">BTC - Manual</option><option value="eth">ETH - Manual</option><option value="applepay">Apple Pay - Via Stripe</option></select>
+<select id="amount"><option value="10">$10</option><option value="25">$25</option><option value="50">$50</option><option value="100">$100</option></select>
+<div id="info"></div><input id="sender" placeholder="Your 【entity-Cash App¦canonical_name=Cash App】 name / Wallet / 【entity-Chime¦canonical_name=Chime】 name"><input id="note" placeholder="Transaction ID / Note"><button onclick="submitTop()">I Paid - Submit For Approval</button><p id="msg"></p></div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+
+const HANDLES={
+  cashapp:'$saintlockedcon or $tanagtb',
+  【entity-chime¦canonical_name=Chime】:'$Saintlockbase',
+  sol:'2tk82QkRPHYTG1WmPyJQcEYmGNEazVKrUiiHPJ3jCtFH',
+  btc:'3QCnokVAVef596eFDitZyVHzcPcu6PggTF',
+  eth:'0xb17D7Cdd7e1cbd379ad2dc3E8518A626Faea93FD'
+}
+const STRIPE={
+  '10':'https://buy.stripe.com/7sY6oH3r34pK2w06rB8so00',
+  '25':'https://buy.stripe.com/14AeVd5zbf4o3A42bl8so01',
+  '50':'https://buy.stripe.com/8x2bJ12mZ8G0c6A6rB8so02',
+  '100':'https://buy.stripe.com/7sYcN54v7bSc8UoaHR8so03'
+}
+
+const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
+const {data:prof}=await supabase.from('profiles').select('balance').eq('id',session.user.id).single(); document.getElementById('bal').textContent='$'+prof.balance.toFixed(2);
+
+function upd(){
+  const m=method.value, a=amount.value;
+  const info=document.getElementById('info');
+  if(m==='applepay'){
+    info.innerHTML=`Pay <b>$${a}</b> with Apple Pay:<br><a class="paybtn" href="${STRIPE[a]}" target="_blank">Pay $${a} With Apple Pay</a><p style="font-size:13px;opacity:.8">After you pay, come back here, put your name + transaction ID, and hit I Paid.</p>`;
+  } else if(m==='cashapp'){
+    info.innerHTML=`Send <b>$${a}</b> to 【entity-Cash App¦canonical_name=Cash App】:<br><b>$saintlockedcon</b> or <b>$tanagtb</b><br><small>Send to either one, then submit below.</small>`;
+  } else if(m==='chime'){
+    info.innerHTML=`Send <b>$${a}</b> to Chime:<br><b>$Saintlockbase</b>`;
+  } else if(m==='sol'){
+    info.innerHTML=`Send <b>$${a} in SOL</b> to:<div class="addr">${HANDLES.sol}</div>`;
+  } else if(m==='btc'){
+    info.innerHTML=`Send <b>$${a} in BTC</b> to:<div class="addr">${HANDLES.btc}</div>`;
+  } else if(m==='eth'){
+    info.innerHTML=`Send <b>$${a} in ETH</b> to:<div class="addr">${HANDLES.eth}</div>`;
+  }
+}
+method.onchange=upd;amount.onchange=upd;upd();
+
+window.submitTop=async()=>{
+  if(!sender.value) return alert('Enter your Cash App / Chime / Wallet name');
+  const {error}=await supabase.from('topups').insert({user_id:session.user.id,user_email:session.user.email,method:method.value,amount:parseFloat(amount.value),sender_name:sender.value,note:note.value,status:'pending'});
+  document.getElementById('msg').textContent=error?error.message:'Submitted! Wait for approval in Admin.';
+}
+</script></body></html>
