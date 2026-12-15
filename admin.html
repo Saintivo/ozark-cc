@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Ozark.cc</title>
+<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}.card{background:#121814;padding:14px;border-radius:12px;margin-bottom:12px}button{padding:10px 14px;border:0;border-radius:8px;font-weight:700;margin-right:8px}</style></head>
+<body><h1>Admin - Pending Top Ups</h1><div id="list">Loading...</div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
+const ADMIN_EMAIL='YOUR_EMAIL_HERE';
+const {data:{session}}=await supabase.auth.getSession(); if(!session||session.user.email!==ADMIN_EMAIL){document.body.innerHTML='Not authorized'; throw new Error('no');}
+const {data}=await supabase.from('topups').select('*').eq('status','pending').order('created_at',{ascending:false});
+document.getElementById('list').innerHTML=data.length?data.map(t=>`<div class="card"><b>$${t.amount} - ${t.method}</b><br>User: ${t.user_email}<br>Sender: ${t.sender_name}<br>Note: ${t.note||''}<br><br><button style="background:#3ddc97" onclick="approve('${t.id}','${t.user_id}',${t.amount})">Approve</button><button style="background:#ff5555;color:#fff" onclick="reject('${t.id}')">Reject</button></div>`).join(''):'No pending.';
+window.approve=async(id,uid,amt)=>{await supabase.from('topups').update({status:'approved'}).eq('id',id); const {data:p}=await supabase.from('profiles').select('balance').eq('id',uid).single(); await supabase.from('profiles').update({balance:(p.balance||0)+amt}).eq('id',uid); location.reload();}
+window.reject=async(id)=>{await supabase.from('topups').update({status:'rejected'}).eq('id',id); location.reload();}
+</script></body></html>
