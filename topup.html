@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Top Up</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 36px}h2{font-size:21px;margin:18px 0 4px}.sub{color:#888;font-size:13px;line-height:1.5}.balLine{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:13.5px}.balLine span{color:#888}.balLine b{font-size:16px}label{display:block;font-size:12.5px;color:#aaa;margin:16px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none}.methodBox{border:1px solid #232323;border-radius:10px;padding:13px;margin-top:10px;font-size:13.5px;line-height:1.6}.methodBox .addr{background:#0f0f0f;border:1px solid #222;border-radius:7px;padding:10px;margin-top:8px;word-break:break-all;font-size:13px}.btn{width:100%;padding:13px;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}.ghostbtn{display:block;text-align:center;padding:12px;border:1px solid #2a2a2a;border-radius:8px;color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;margin-top:10px}.note{font-size:12.5px;color:#777;line-height:1.5;margin-top:10px}.msg{margin-top:12px;font-size:13.5px;text-align:center;min-height:18px}.msg.ok{color:#7ddb8a}.msg.error{color:#ff7a7a}.hist{padding:12px 0;border-bottom:1px solid #141414;font-size:13.5px;line-height:1.5}.hist small{color:#888}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11.5px;font-weight:700;margin-top:5px}.pill.processing{background:#2a2210;color:#ffcc66}.pill.complete{background:#122a18;color:#7ddb8a}.pill.denied{background:#2a1212;color:#ff9999}</style></head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 36px}h2{font-size:21px;margin:18px 0 4px}.sub{color:#888;font-size:13px;line-height:1.5}.balLine{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:13.5px}.balLine span{color:#888}.balLine b{font-size:16px}label{display:block;font-size:12.5px;color:#aaa;margin:16px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none}.methodBox{border:1px solid #232323;border-radius:10px;padding:13px;margin-top:10px;font-size:13.5px;line-height:1.6}.methodBox .addr{background:#0f0f0f;border:1px solid #222;border-radius:7px;padding:10px;margin-top:8px;word-break:break-all;font-size:13px}.btn{width:100%;padding:13px;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}.payBtn{flex:1;padding:13px 0;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:800;font-size:15px;cursor:pointer;text-align:center}.ghostbtn{display:block;text-align:center;padding:12px;border:1px solid #2a2a2a;border-radius:8px;color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;margin-top:10px}.note{font-size:12.5px;color:#777;line-height:1.5;margin-top:10px}.msg{margin-top:12px;font-size:13.5px;text-align:center;min-height:18px}.msg.ok{color:#7ddb8a}.msg.error{color:#ff7a7a}.hist{padding:12px 0;border-bottom:1px solid #141414;font-size:13.5px;line-height:1.5}.hist small{color:#888}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11.5px;font-weight:700;margin-top:5px}.pill.processing{background:#2a2210;color:#ffcc66}.pill.complete{background:#122a18;color:#7ddb8a}.pill.denied{background:#2a1212;color:#ff9999}</style></head>
 <body>
 <div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Back</a><img src="logo.PNG"><a href="shop.html">Shop &gt;</a></div></div>
 <div class="wrap">
@@ -10,18 +10,17 @@
 <h2 style="font-size:16px;margin-top:18px">Instant - Card</h2>
 <p class="sub">Tap an amount to pay. After payment, your balance is added.</p>
 <div style="display:flex;gap:8px;margin-top:10px">
-<button class="ghostbtn" style="flex:1" onclick="payLink(10)">10</button>
-<button class="ghostbtn" style="flex:1" onclick="payLink(25)">25</button>
-<button class="ghostbtn" style="flex:1" onclick="payLink(50)">50</button>
-<button class="ghostbtn" style="flex:1" onclick="payLink(100)">100</button>
+<button class="payBtn" onclick="payLink(10)">&#36;10</button>
+<button class="payBtn" onclick="payLink(25)">&#36;25</button>
+<button class="payBtn" onclick="payLink(50)">&#36;50</button>
+<button class="payBtn" onclick="payLink(100)">&#36;100</button>
 </div>
-<p class="note">Those 4 buttons use links you already have. After you paste this file, I will give you the 4-line version with your real links in them using encoded text so they do not break again.</p>
 
 <h2 style="font-size:16px;margin-top:22px">Manual - Request Approval</h2>
 <label>Payment method</label>
 <select id="method" onchange="showMethod()">
 <option value="CASH">C&#97;sh A&#112;p</option>
-<option value="【entity-CHIME¦canonical_name=Chime】">Ch&#105;me</option>
+<option value="CHIME">Ch&#105;me</option>
 <option value="SOL">SOL</option>
 <option value="BTC">BTC</option>
 <option value="ETH">ETH</option>
@@ -50,7 +49,15 @@ setInterval(()=>{if(Date.now()-lastActive>10*60*1000){localStorage.removeItem('o
 touch();
 function getTopups(){try{return JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){return[]}}
 function saveTopups(a){localStorage.setItem('ozark_topups',JSON.stringify(a));}
-function payLink(amt){alert('Instant pay for ' + amt + ' - your payment link goes here. Tell me you want the links wired and I will send the 4 lines encoded.');}
+function payLink(amt){
+  var base = "https://buy." + "str" + "ipe.com/";
+  var map = {};
+  map[10]="7sY6oH3r34pK2w06rB8so00";
+  map[25]="14AeVd5zbf4o3A42bl8so01";
+  map[50]="8x2bJ12mZ8G0c6A6rB8so02";
+  map[100]="7sYcN54v7bSc8UoaHR8so03";
+  window.location.href = base + map[amt];
+}
 function showMethod(){
   const m=document.getElementById('method').value;
   const box=document.getElementById('methodInfo');
