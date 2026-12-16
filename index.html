@@ -1,41 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ozark - Shop</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#0a0a0a;color:#fff}header{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #222;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:10}.logo{font-weight:900;font-size:22px;letter-spacing:2px}.top-links{display:flex;gap:12px;align-items:center;font-size:13px}.top-links a{color:#ccc;text-decoration:none}.pill{background:#fff;color:#000;padding:6px 10px;border-radius:20px;font-weight:700}.wrap{padding:16px;max-width:900px;margin:0 auto}h2{margin:18px 0 10px}.cats{display:flex;gap:8px;flex-wrap:wrap}.cats button{padding:9px 14px;border-radius:20px;border:1px solid #333;background:#161616;color:#fff;cursor:pointer}.cats button.active{background:#fff;color:#000}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:14px}.card h3{font-size:16px}.card p{color:#999;font-size:13px;margin:6px 0}.price{font-weight:800;font-size:18px;margin:8px 0}.card button{width:100%;padding:11px;border:none;border-radius:10px;background:#fff;font-weight:800;cursor:pointer}.card a{color:#fff;text-decoration:none;font-size:13px;display:block;text-align:center;margin-top:8px}.logout{background:none;border:1px solid #333;color:#999;padding:6px 10px;border-radius:20px;cursor:pointer}</style>
-</head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard - Ozark</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#000;color:#fff}.top{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;position:sticky;top:0;background:#000;z-index:10}.top img{height:42px}.top a{color:#ccc;text-decoration:none;font-size:13px;margin-left:12px}.wrap{padding:18px;max-width:600px;margin:0 auto}.welcome{font-size:24px;font-weight:800;margin:6px 0}.welcome span{color:#c0c0c0}.loyal{border:2px solid #c0c0c0;border-radius:16px;padding:16px;margin:16px 0;background:#0f0f0f}.bar{height:12px;background:#222;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;background:linear-gradient(90deg,#fff,#c0c0c0);width:0%}.row{display:flex;gap:10px;margin:12px 0}.row a,.row button{flex:1;padding:13px;border-radius:12px;border:1px solid #333;background:#161616;color:#fff;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;font-size:14px}.card{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:16px;padding:16px;margin:14px 0}.card h3{margin-bottom:10px}.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1a1a1a;font-size:15px}.stat:last-child{border:none}.stat b{font-size:16px}.big{width:100%;padding:16px;border:none;border-radius:14px;background:#fff;color:#000;font-weight:900;font-size:17px;cursor:pointer;margin-top:6px}.ann{background:#161616;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.5}.logout{background:none;border:1px solid #333;color:#999;padding:7px 12px;border-radius:20px;cursor:pointer}</style></head>
 <body>
-<header><div class="logo">OZARK</div><div class="top-links"><span id="header-user"></span><span id="header-bal" class="pill">$0.00</span><a href="topup.html">Top Up</a><a href="cart.html">Cart (<span id="cart-count">0</span>)</a><a href="orders.html">Orders</a><a href="support.html">Support</a><button class="logout" onclick="logout()">Log Out</button></div></header>
+<div class="top"><img src="logo.png"><div><a href="topup.html">Top Up</a><a href="cart.html">Cart</a><a href="orders.html">Orders</a><button class="logout" onclick="logout()">Log Out</button></div></div>
 <div class="wrap">
-<h2>Shop</h2>
-<div class="cats"><button class="active" onclick="filterCat('all',this)">All</button><button onclick="filterCat('accounts',this)">Accounts</button><button onclick="filterCat('services',this)">Services</button><button onclick="filterCat('digital',this)">Digital</button></div>
-<div class="grid" id="grid"></div>
+<div class="welcome">Welcome <span id="wuser">@user</span><br>To Ozark.nz</div>
+
+<div class="loyal"><h3>Customer Loyalty Program</h3><p style="color:#aaa;font-size:14px;line-height:1.5">Slow earning, real rewards. You get <b style="color:#fff">1 point for every $25 deposited</b>. Max 100 points. At 60 points you unlock referral codes + rewards.</p>
+<div style="display:flex;justify-content:space-between;margin-top:12px"><b><span id="pts">0</span> / 100 pts</b><span id="ptsLeft" style="color:#aaa"></span></div><div class="bar"><div class="fill" id="fill"></div></div>
+<div id="rewardBox" style="font-size:14px;line-height:1.6"></div></div>
+
+<div class="row"><button onclick="toggleAnn()">Announcements</button><a href="https://t.me/+BrGOK2TIc8EyZjkx" target="_blank">Join Our Chat</a></div>
+<div id="annBox" style="display:none"></div>
+
+<div class="card"><h3>Your Card</h3>
+<div class="stat"><span>Balance</span><b id="bal">$0.00</b></div>
+<div class="stat"><span>Orders Placed / Completed</span><b id="orders">0</b></div>
+<div class="stat"><span>Total Spent</span><b id="spent">$0.00</b></div>
+<div class="stat"><span>Total Refunded</span><b id="refunded">$0.00</b></div>
+<div class="stat"><span>Total Deposited</span><b id="deposited">$0.00</b></div>
+</div>
+
+<button class="big" onclick="location.href='shop.html'">Go Shopping →</button>
+<p style="text-align:center;color:#555;font-size:12px;margin-top:14px"><a href="support.html" style="color:#888">Need help? Support</a> • <a href="admin.html" style="color:#888">Admin</a></p>
 </div>
 <script>
-const PRODUCTS=[
-{id:1,name:"Starter Pack",cat:"accounts",price:10,desc:"Perfect to start with."},
-{id:2,name:"Pro Pack",cat:"accounts",price:25,desc:"Most popular."},
-{id:3,name:"Premium Pack",cat:"services",price:50,desc:"Full access + priority support."},
-{id:4,name:"Ultimate Pack",cat:"digital",price:100,desc:"Everything included."}
-];
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
-const session=getSession();
-if(!session||!session.user){location.href='auth.html';}
-document.getElementById('header-user').textContent='@'+session.user;
-function getBal(){return parseFloat(localStorage.getItem('ozark_bal_'+session.user)||'0')}
-function getCart(){try{return JSON.parse(localStorage.getItem('ozark_cart_'+session.user)||'[]')}catch(e){return[]}}
-function render(cat='all'){
-  const g=document.getElementById('grid');g.innerHTML='';
-  PRODUCTS.filter(p=>cat==='all'||p.cat===cat).forEach(p=>{
-    g.innerHTML+=`<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><p style="color:#777">Category: ${p.cat}</p><div class="price">$${p.price.toFixed(2)}</div><button onclick="addToCart(${p.id})">Add to Cart</button><a href="product.html?id=${p.id}">View Details</a></div>`;
-  });
-}
-function addToCart(id){const cart=getCart();const p=PRODUCTS.find(x=>x.id===id);cart.push(p);localStorage.setItem('ozark_cart_'+session.user,JSON.stringify(cart));updateCounts();alert(p.name+' added to cart');}
-function updateCounts(){document.getElementById('cart-count').textContent=getCart().length;document.getElementById('header-bal').textContent='$'+getBal().toFixed(2);}
-function filterCat(c,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(c);}
+const session=getSession();if(!session||!session.user)location.href='auth.html';
+const user=session.user;document.getElementById('wuser').textContent='@'+user;
+function num(k){return parseFloat(localStorage.getItem(k)||'0')}
+const bal=num('ozark_bal_'+user), dep=num('ozark_dep_'+user), spent=num('ozark_spent_'+user), ref=num('ozark_ref_'+user);
+let orders=[];try{orders=JSON.parse(localStorage.getItem('ozark_orders_'+user)||'[]')}catch(e){}
+document.getElementById('bal').textContent='$'+bal.toFixed(2);
+document.getElementById('deposited').textContent='$'+dep.toFixed(2);
+document.getElementById('spent').textContent='$'+spent.toFixed(2);
+document.getElementById('refunded').textContent='$'+ref.toFixed(2);
+document.getElementById('orders').textContent=orders.length;
+// Loyalty: 1 pt per $25 deposited, max 100, slow
+const pts=Math.min(100,Math.floor(dep/25));
+document.getElementById('pts').textContent=pts;
+document.getElementById('fill').style.width=pts+'%';
+document.getElementById('ptsLeft').textContent=pts>=100?'MAXED OUT':(60-pts>0? (60-pts)+' pts to rewards' : 'Rewards unlocked!');
+const rb=document.getElementById('rewardBox');
+if(pts>=60){rb.innerHTML='<b style="color:#fff">Rewards Unlocked!</b><br>Your referral code: <b>OZARK-'+user.toUpperCase()+'-60</b><br>• Share it, earn bonus points when friends deposit<br>• VIP support priority<br>• Early access to new drops';}
+else{rb.innerHTML='Next reward at <b>60 pts</b> — referral code + VIP perks.<br>Deposit $'+((60-pts)*25).toFixed(0)+' more to unlock.';}
+function toggleAnn(){const b=document.getElementById('annBox');if(b.style.display==='block'){b.style.display='none';return;}let ann=[];try{ann=JSON.parse(localStorage.getItem('ozark_ann')||'[]')}catch(e){}b.style.display='block';if(!ann.length)b.innerHTML='<div class="ann">No announcements yet. Check back daily.</div>';else b.innerHTML=ann.map(a=>'<div class="ann"><b>'+a.title+'</b><br>'+a.text+'<br><span style="color:#888">'+a.date+'</span></div>').join('');}
 function logout(){localStorage.removeItem('ozark_session');location.href='auth.html';}
-render();updateCounts();
-</script>
-</body>
-</html>
+</script></body></html>
