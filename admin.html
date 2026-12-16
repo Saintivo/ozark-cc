@@ -1,19 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - Ozark</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#0a0a0a;color:#fff;padding:20px}.box{max-width:600px;margin:0 auto}.card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin:12px 0}button{padding:10px 14px;border:none;border-radius:10px;background:#fff;font-weight:800;cursor:pointer;margin-right:8px}button.deny{background:#333;color:#fff}a{color:#888;display:block;text-align:center;margin-top:16px;text-decoration:none}</style>
-</head>
-<body>
-<div class="box"><h1>Admin Panel</h1><p style="color:#999">Only saintivo can see this.</p><h2 style="margin-top:20px">Pending Top Ups</h2><div id="topups"></div><h2 style="margin-top:20px">Support Tickets</h2><div id="tickets"></div><a href="index.html">← Back to Shop</a></div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - Ozark</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#000;color:#fff;padding:18px}.wrap{max-width:700px;margin:0 auto}.logo{height:52px;display:block;margin:0 auto 10px}.card{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin:12px 0}input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;margin:7px 0}button{padding:11px 14px;border:none;border-radius:10px;background:#fff;font-weight:800;cursor:pointer;margin:4px 4px 0 0}button.dark{background:#222;color:#fff}button.red{background:#331111;color:#ff8888}h2{margin:20px 0 8px}.item{border:1px solid #222;border-radius:12px;padding:12px;margin:8px 0}</style></head>
+<body><div class="wrap"><img src="logo.png" class="logo"><h1 style="text-align:center">Admin Dashboard</h1>
+<div id="lock" class="card"><h3>Admin Login</h3><p style="color:#aaa;font-size:14px">Enter secret admin password</p><input id="pw" type="password" placeholder="Secret Password"><button onclick="unlock()">Unlock Admin</button><p id="lockMsg" style="color:#ff6b6b;margin-top:8px"></p></div>
+<div id="panel" style="display:none">
+<h2>Announcements</h2><div class="card"><input id="annTitle" placeholder="Announcement title - ex: New Drop Friday"><textarea id="annText" placeholder="Announcement text + promo link"></textarea><button onclick="postAnn()">Post Announcement</button></div><div id="annList"></div>
+<h2>Add / Edit Product</h2><div class="card"><input id="pName" placeholder="Product name"><input id="pPrice" type="number" placeholder="Price - ex: 25"><input id="pQty" type="number" placeholder="Quantity / Stock - ex: 20"><input id="pDesc" placeholder="Description"><label style="font-size:13px;color:#aaa">Category</label><select id="pCat"></select><label style="font-size:13px;color:#aaa">Base</label><select id="pBase"></select><button onclick="saveProduct()">Save Product</button><button class="dark" onclick="clearForm()">Clear Form</button><p style="color:#888;font-size:12px;margin-top:8px">To edit: tap Edit on a product below, it loads here, change it, tap Save.</p></div>
+<h2>Categories & Bases</h2><div class="card"><input id="newCat" placeholder="New category name - ex: CardZ"><button onclick="addCat()">Add Category</button><hr style="border-color:#222;margin:12px 0"><select id="catForBase"></select><input id="newBase" placeholder="New base for that category - ex: US-TOP"><button onclick="addBase()">Add Base</button><div id="catList"></div></div>
+<h2>All Products</h2><div id="prodList"></div>
+<h2>Pending Top Ups</h2><div id="topList"></div>
+<h2>Support Tickets</h2><div id="tickList"></div>
+<button class="dark" onclick="lockOut()">Lock Admin</button> <a href="index.html" style="color:#888">Back to Dashboard</a>
+</div></div>
 <script>
-function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
-const session=getSession();if(!session||session.user!=='saintivo'){document.body.innerHTML='<h1 style="padding:40px;text-align:center">Not authorized.</h1>';throw new Error('no');}
-function render(){let all=[];try{all=JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){}const el=document.getElementById('topups');el.innerHTML='';const pend=all.filter(x=>x.status==='pending');if(!pend.length)el.innerHTML='<p style="color:#888">No pending top ups.</p>';pend.forEach(t=>{el.innerHTML+=`<div class="card"><b>@${t.user} - $${t.amount} - ${t.method}</b><p style="color:#999">${t.date}</p><p>${t.note||''}</p><button onclick="approve(${t.id})">Approve + Add Balance</button><button class="deny" onclick="deny(${t.id})">Deny</button></div>`});
-let tick=[];try{tick=JSON.parse(localStorage.getItem('ozark_tickets')||'[]')}catch(e){}const te=document.getElementById('tickets');te.innerHTML='';if(!tick.length)te.innerHTML='<p style="color:#888">No tickets.</p>';tick.forEach(x=>{te.innerHTML+=`<div class="card"><b>@${x.user} - ${x.subject}</b><p style="color:#999">${x.date}</p><p>${x.text}</p></div>`});}
-function approve(id){let all=JSON.parse(localStorage.getItem('ozark_topups')||'[]');const t=all.find(x=>x.id===id);if(!t)return;t.status='approved';localStorage.setItem('ozark_topups',JSON.stringify(all));const key='ozark_bal_'+t.user;const cur=parseFloat(localStorage.getItem(key)||'0');localStorage.setItem(key,String(cur+t.amount));alert('Approved! Added $'+t.amount+' to @'+t.user);render();}
-function deny(id){let all=JSON.parse(localStorage.getItem('ozark_topups')||'[]');const t=all.find(x=>x.id===id);if(!t)return;t.status='denied';localStorage.setItem('ozark_topups',JSON.stringify(all));render();}
-render();
-</script>
-</body>
-</html>
+let editId=null;
+function getStore(){try{let s=JSON.parse(localStorage.getItem('ozark_store')||'null');if(!s){s={cats:[{name:'CardZ',bases:['US-TOP']}],products:[]};localStorage.setItem('ozark_store',JSON.stringify(s));}return s;}catch(e){return{cats:[{name:'CardZ',bases:['US-TOP']}],products:[]}}}
+function saveStore(s){localStorage.setItem('ozark_store',JSON.stringify(s))}
+if(localStorage.getItem('ozark_admin')==='yes'){showPanel();}
+function unlock(){if(document.getElementById('pw').value==='48SAINTS'){localStorage.setItem('ozark_admin','yes');showPanel();}else{document.getElementById('lockMsg').textContent='Wrong password.';}}
+function showPanel(){document.getElementById('lock').style.display='none';document.getElementById('panel').style.display='block';renderAll();}
+function lockOut(){localStorage.removeItem('ozark_admin');location.reload();}
+function postAnn(){const t=document.getElementById('annTitle').value.trim();const x=document.getElementById('annText').value.trim();if(!t||!x)return alert('Fill title + text');let a=[];try{a=JSON.parse(localStorage.getItem('ozark_ann')||'[]')}catch(e){}a.unshift({title:t,text:x,date:new Date().toLocaleString()});localStorage.setItem('ozark_ann',JSON.stringify(a));document.getElementById('annTitle').value='';document.getElementById('annText').value='';renderAll();}
+function addCat(){const n=document.getElementById('newCat').value.trim();if(!n)return;let s=getStore();if(s.cats.find(c=>c.name===n))return alert('Category exists');s.cats.push({name:n,bases:[]});saveStore(s);document.getElementById('newCat').value='';renderAll();}
+function addBase(){const cat=document.getElementById('catForBase').value;const b=document.getElementById('newBase').value.trim();if(!b)return;let s=getStore();const c=s.cats.find(x=>x.name===cat);if(c.bases.includes(b))return alert('Base exists');c.bases.push(b);saveStore(s);document.getElementById('newBase').value='';renderAll();}
+function delCat(name){if(!confirm('Delete category '+name+' and its products?'))return;let s=getStore();s.cats=s.cats.filter(c=>c.name!==name);s.products=s.products.filter(p=>p.cat!==name);saveStore(s);renderAll();}
+function delBase(cat,base){if(!confirm('Delete base '+base+'?'))return;let s=getStore();const c=s.cats.find(x=>x.name===cat);c.bases=c.bases.filter(b=>b!==base);s.products=s.products.filter(p=>!(p.cat===cat&&p.base===base));saveStore(s);renderAll();}
+function saveProduct(){const name=document.getElementById('pName').value.trim();const price=parseFloat(document.getElementById('pPrice').value);const qty=parseInt(document.getElementById('pQty').value);const desc=document.getElementById('pDesc').value.trim();const cat=document.getElementById('pCat').value;const base=document.getElementById('pBase').value;if(!name||!price||isNaN(qty))return alert('Fill name, price, qty');let s=getStore();if(editId){const p=s.products.find(x=>x.id===editId);p.name=name;p.price=price;p.qty=qty;p.desc=desc;p.cat=cat;p.base=base;}else{s.products.push({id:Date.now(),name:name,price:price,qty:qty,desc:desc,cat:cat,base:base});}saveStore(s);clearForm();renderAll();}
+function clearForm(){editId=null;['pName','pPrice','pQty','pDesc'].forEach(id=>document.getElementById(id).value='');}
+function editProd(id){let s=getStore();const p=s.products.find(x=>x.id===id);editId=id;document.getElementById('pName').value=p.name;document.getElementById('pPrice').value=p.price;document.getElementById('pQty').value=p.qty;document.getElementById('pDesc').value=p.desc;document.getElementById('pCat').value=p.cat;refreshBases();document.getElementById('pBase').value=p.base;window.scrollTo(0,0);}
+function delProd(id){if(!confirm('Remove this product?'))return;let s=getStore();s.products=s.products.filter(p=>p.id!==id);saveStore(s);renderAll();}
+function refreshBases(){const s=getStore();const cat=document.getElementById('pCat').value;const c=s.cats.find(x=>x.name===cat);document.getElementById('pBase').innerHTML=(c?c.bases:[]).map(b=>'<option>'+b+'</option>').join('');}
+function approveTop(id){let all=JSON.parse(localStorage.getItem('ozark_topups')||'[]');const t=all.find(x=>x.id===id);if(!t)return;t.status='approved';localStorage.setItem('ozark_topups',JSON.stringify(all));const bk='ozark_bal_'+t.user;localStorage.setItem(bk,String(parseFloat(localStorage.getItem(bk)||'0')+t.amount));const dk='ozark_dep_'+t.user;localStorage.setItem(dk,String(parseFloat(localStorage.getItem(dk)||'0')+t.amount));alert('Approved $'+t.amount+' for @'+t.user);renderAll();}
+function denyTop(id){let all=JSON.parse(localStorage.getItem('ozark_topups')||'[]');const t=all.find(x=>x.id===id);if(!t)return;t.status='denied';localStorage.setItem('ozark_topups',JSON.stringify(all));renderAll();}
+function renderAll(){
+  const s=getStore();
+  document.getElementById('pCat').innerHTML=s.cats.map(c=>'<option>'+c.name+'</option>').join('');
+  document.getElementById('catForBase').innerHTML=s.cats.map(c=>'<option>'+c.name+'</option>').join('');
+  refreshBases();
+  document.getElementById('catList').innerHTML=s.cats.map(c=>'<div class="item"><b>'+c.name+'</b> <button class="red" onclick="delCat(\''+c.name+'\')">Delete Category</button><br>'+c.bases.map(b=>'<span style="display:inline-block;background:#1c1c1c;padding:6px 10px;border-radius:20px;margin:6px 6px 0 0">'+b+' <a href="#" onclick="delBase(\''+c.name+'\',\''+b+'\');return false" style="color:#ff8888">x</a></span>').join('')+'</div>').join('');
+  document.getElementById('prodList').innerHTML=s.products.length?s.products.map(p=>'<div class="item"><b>'+p.name+'</b> - $'+p.price+' - Stock: '+p.qty+'<br><span style="color:#aaa">'+p.cat+' / '+p.base+' - '+p.desc+'</span><br><button onclick="editProd('+p.id+')">Edit</button><button class="red" onclick="delProd('+p.id+')">Remove</button></div>').join(''):'<p style="color:#888">No products yet.</p>';
+  let ann=[];try{ann=JSON.parse(localStorage.getItem('ozark_ann')||'[]')}catch(e){}
+  document.getElementById('annList').innerHTML=ann.map(a=>'<div class="item"><b>'+a.title+'</b><br>'+a.text+'<br><span style="color:#888">'+a.date+'</span></div>').join('');
+  let tops=[];try{tops=JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){}
+  const pend=tops.filter(t=>t.status==='pending');
+  document.getElementById('topList').innerHTML=pend.length?pend.map(t=>'<div class="item"><b>@'+t.user+' - $'+t.amount+' - '+t.method+'</b><br>'+t.note+'<br>'+t.date+'<br><button onclick="approveTop('+t.id+')">Approve</button><button class="dark" onclick="denyTop('+t.id+')">Deny</button></div>').join(''):'<p style="color:#888">No pending top ups.</p>';
+  let tick=[];try{tick=JSON.parse(localStorage.getItem('ozark_tickets')||'[]')}catch(e){}
+  document.getElementById('tickList').innerHTML=tick.length?tick.map(t=>'<div class="item"><b>@'+t.user+' - '+t.subject+'</b><br>'+t.text+'</div>').join(''):'<p style="color:#888">No tickets.</p>';
+}
+document.getElementById('pCat').addEventListener('change',refreshBases);
+</script></body></html>
