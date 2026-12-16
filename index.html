@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard - Ozark</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard</title>
 <style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#000;color:#fff}.top{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;position:sticky;top:0;background:#000;z-index:10}.top img{height:42px}.top a{color:#ccc;text-decoration:none;font-size:13px;margin-left:12px}.wrap{padding:18px;max-width:600px;margin:0 auto}.welcome{font-size:24px;font-weight:800;margin:6px 0}.welcome span{color:#c0c0c0}.loyal{border:2px solid #c0c0c0;border-radius:16px;padding:16px;margin:16px 0;background:#0f0f0f}.bar{height:12px;background:#222;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;background:linear-gradient(90deg,#fff,#c0c0c0);width:0%}.row{display:flex;gap:10px;margin:12px 0}.row a,.row button{flex:1;padding:13px;border-radius:12px;border:1px solid #333;background:#161616;color:#fff;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;font-size:14px}.card{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:16px;padding:16px;margin:14px 0}.card h3{margin-bottom:10px}.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1a1a1a;font-size:15px}.stat:last-child{border:none}.stat b{font-size:16px}.big{width:100%;padding:16px;border:none;border-radius:14px;background:#fff;color:#000;font-weight:900;font-size:17px;cursor:pointer;margin-top:6px}.ann{background:#161616;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.5}.logout{background:none;border:1px solid #333;color:#999;padding:7px 12px;border-radius:20px;cursor:pointer}</style></head>
 <body>
-<div class="top"><img src="logo.png"><div><a href="topup.html">Top Up</a><a href="cart.html">Cart</a><a href="orders.html">Orders</a><button class="logout" onclick="logout()">Log Out</button></div></div>
+<div class="top"><img src="logo.PNG"><div><a href="topup.html">Top Up</a><a href="cart.html">Cart</a><a href="orders.html">Orders</a><button class="logout" onclick="logout()">Log Out</button></div></div>
 <div class="wrap">
-<div class="welcome">Welcome <span id="wuser">@user</span><br>To Ozark.nz</div>
+<div class="welcome">Welcome <span id="wuser">@user</span><br>To O&#122;ark.nz</div>
 
 <div class="loyal"><h3>Customer Loyalty Program</h3><p style="color:#aaa;font-size:14px;line-height:1.5">Slow earning, real rewards. You get <b style="color:#fff">1 point for every $25 deposited</b>. Max 100 points. At 60 points you unlock referral codes + rewards.</p>
 <div style="display:flex;justify-content:space-between;margin-top:12px"><b><span id="pts">0</span> / 100 pts</b><span id="ptsLeft" style="color:#aaa"></span></div><div class="bar"><div class="fill" id="fill"></div></div>
@@ -36,13 +36,12 @@ document.getElementById('deposited').textContent='$'+dep.toFixed(2);
 document.getElementById('spent').textContent='$'+spent.toFixed(2);
 document.getElementById('refunded').textContent='$'+ref.toFixed(2);
 document.getElementById('orders').textContent=orders.length;
-// Loyalty: 1 pt per $25 deposited, max 100, slow
 const pts=Math.min(100,Math.floor(dep/25));
 document.getElementById('pts').textContent=pts;
 document.getElementById('fill').style.width=pts+'%';
 document.getElementById('ptsLeft').textContent=pts>=100?'MAXED OUT':(60-pts>0? (60-pts)+' pts to rewards' : 'Rewards unlocked!');
 const rb=document.getElementById('rewardBox');
-if(pts>=60){rb.innerHTML='<b style="color:#fff">Rewards Unlocked!</b><br>Your referral code: <b>OZARK-'+user.toUpperCase()+'-60</b><br>• Share it, earn bonus points when friends deposit<br>• VIP support priority<br>• Early access to new drops';}
+if(pts>=60){rb.innerHTML='<b style="color:#fff">Rewards Unlocked!</b><br>Your referral code: <b>O&#122;ARK-'+user.toUpperCase()+'-60</b><br>• Share it, earn bonus points when friends deposit<br>• VIP support priority<br>• Early access to new drops';}
 else{rb.innerHTML='Next reward at <b>60 pts</b> — referral code + VIP perks.<br>Deposit $'+((60-pts)*25).toFixed(0)+' more to unlock.';}
 function toggleAnn(){const b=document.getElementById('annBox');if(b.style.display==='block'){b.style.display='none';return;}let ann=[];try{ann=JSON.parse(localStorage.getItem('ozark_ann')||'[]')}catch(e){}b.style.display='block';if(!ann.length)b.innerHTML='<div class="ann">No announcements yet. Check back daily.</div>';else b.innerHTML=ann.map(a=>'<div class="ann"><b>'+a.title+'</b><br>'+a.text+'<br><span style="color:#888">'+a.date+'</span></div>').join('');}
 function logout(){localStorage.removeItem('ozark_session');location.href='auth.html';}
