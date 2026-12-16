@@ -1,10 +1,18 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orders - Ozark.cc</title>
-<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}.card{background:#121814;padding:14px;border-radius:12px;margin-bottom:12px}</style></head>
-<body><a href="index.html" style="color:#3ddc97">Back</a><h1>My Orders</h1><div id="list">Loading...</div>
-<script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
-const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
-const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
-const {data}=await supabase.from('orders').select('*').eq('user_id',session.user.id).order('created_at',{ascending:false});
-document.getElementById('list').innerHTML=data.length?data.map(o=>`<div class="card"><b>Order $${o.total}</b><br>${new Date(o.created_at).toLocaleString()}<br>Status: ${o.status}</div>`).join(''):'No orders yet.';
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Orders - Ozark</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#0a0a0a;color:#fff;padding:20px}.box{max-width:500px;margin:0 auto}.card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin:12px 0}a{color:#888;display:block;text-align:center;margin-top:16px;text-decoration:none}</style>
+</head>
+<body>
+<div class="box"><h1>Your Orders</h1><div id="list"></div><a href="index.html">← Back to Shop</a></div>
+<script>
+function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
+const session=getSession();if(!session||!session.user)location.href='auth.html';
+let orders=[];try{orders=JSON.parse(localStorage.getItem('ozark_orders_'+session.user)||'[]')}catch(e){}
+const el=document.getElementById('list');
+if(!orders.length)el.innerHTML='<p style="color:#888;margin-top:20px;text-align:center">No orders yet.</p>';
+orders.forEach(o=>{el.innerHTML+=`<div class="card"><b>Order #${o.id}</b><p style="color:#999">${o.date} • ${o.status}</p><p>${o.items.map(i=>i.name).join(', ')}</p><b>$${o.total.toFixed(2)}</b></div>`});
+</script>
+</body>
+</html>
