@@ -11,17 +11,14 @@
 <h2>Shop</h2>
 <div class="cats"><button class="active" onclick="filterCat('all',this)">All</button><button onclick="filterCat('accounts',this)">Accounts</button><button onclick="filterCat('services',this)">Services</button><button onclick="filterCat('digital',this)">Digital</button></div>
 <div class="grid" id="grid"></div>
-<p style="color:#666;font-size:13px;margin-top:20px;text-align:center">To add products, edit this file in GitHub. Change name, price, category in the PRODUCTS list.</p>
 </div>
 <script>
-// === EDIT YOUR PRODUCTS HERE ===
 const PRODUCTS=[
 {id:1,name:"Starter Pack",cat:"accounts",price:10,desc:"Perfect to start with."},
 {id:2,name:"Pro Pack",cat:"accounts",price:25,desc:"Most popular."},
 {id:3,name:"Premium Pack",cat:"services",price:50,desc:"Full access + priority support."},
 {id:4,name:"Ultimate Pack",cat:"digital",price:100,desc:"Everything included."}
 ];
-// === END PRODUCTS ===
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
 const session=getSession();
 if(!session||!session.user){location.href='auth.html';}
@@ -31,7 +28,7 @@ function getCart(){try{return JSON.parse(localStorage.getItem('ozark_cart_'+sess
 function render(cat='all'){
   const g=document.getElementById('grid');g.innerHTML='';
   PRODUCTS.filter(p=>cat==='all'||p.cat===cat).forEach(p=>{
-    g.innerHTML+=`<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><p style="color:#777">Category: ${p.cat}</p><div class="price">$${p.price.toFixed(2)}</div><button onclick="addToCart(${p.id})">Add to Cart</button><a href="product.html?id=${p.id}">View Details →</a></div>`;
+    g.innerHTML+=`<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><p style="color:#777">Category: ${p.cat}</p><div class="price">$${p.price.toFixed(2)}</div><button onclick="addToCart(${p.id})">Add to Cart</button><a href="product.html?id=${p.id}">View Details</a></div>`;
   });
 }
 function addToCart(id){const cart=getCart();const p=PRODUCTS.find(x=>x.id===id);cart.push(p);localStorage.setItem('ozark_cart_'+session.user,JSON.stringify(cart));updateCounts();alert(p.name+' added to cart');}
