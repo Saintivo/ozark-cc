@@ -1,13 +1,33 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.wrap{max-width:560px;margin:0 auto;padding:0 18px 36px}.top{max-width:560px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a1a1a}.top img{height:32px}.top a{color:#aaa;text-decoration:none;font-size:13px}.user{font-size:13px;color:#aaa}.user b{color:#fff}.bal{padding:22px 0 18px;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:flex-end}.bal small{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#777;margin-bottom:6px}.bal .amt{font-size:32px;font-weight:700;letter-spacing:-.8px}.actions{display:flex;gap:8px;padding:14px 0;border-bottom:1px solid #1a1a1a}.actions a{flex:1;text-align:center;padding:11px 0;border-radius:7px;font-size:13.5px;font-weight:600;text-decoration:none}.primary{background:#e8e8e8;color:#000}.ghost{border:1px solid #2a2a2a;color:#e8e8e8}.nav{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #1a1a1a;overflow-x:auto;white-space:nowrap}.nav a{color:#888;text-decoration:none;font-size:13.5px}.nav a.active{color:#fff;font-weight:600}.section{padding:16px 0;border-bottom:1px solid #1a1a1a}.section h3{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}.section p{font-size:13px;color:#888;line-height:1.5}.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #141414;font-size:13.5px}.row span{color:#888}.row b{font-weight:600}.bar{height:5px;background:#1c1c1c;border-radius:99px;overflow:hidden;margin:10px 0}.fill{height:100%;background:#e8e8e8;width:0%}.note{font-size:12.5px;color:#777;line-height:1.5;margin-top:8px}.btn{width:100%;padding:13px;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}.linkbtn{display:block;text-align:center;padding:12px;border:1px solid #2a2a2a;border-radius:8px;color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;margin-top:8px}.ann{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:10px;font-size:13.5px;line-height:1.55}.ann small{color:#777}</style></head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.wrap{max-width:560px;margin:0 auto;padding:0 18px 36px}.top{max-width:560px;margin:0 auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a1a1a}.top img{height:32px}.top button{background:none;border:none;color:#e8e8e8;font-size:13.5px;cursor:pointer}.topRight{display:flex;gap:12px;align-items:center;font-size:13px}.topRight span{color:#aaa}.topRight button{color:#ff9999}.welcome{padding:20px 0 6px}.welcome h1{font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.25}.welcome p{color:#888;font-size:13px;margin-top:6px;line-height:1.5}.bal{padding:18px 0;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #1a1a1a}.bal small{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#777;margin-bottom:6px}.bal .amt{font-size:32px;font-weight:700;letter-spacing:-.8px}.actions{display:flex;gap:8px;padding:14px 0;border-bottom:1px solid #1a1a1a}.actions a{flex:1;text-align:center;padding:11px 0;border-radius:7px;font-size:13.5px;font-weight:600;text-decoration:none}.primary{background:#e8e8e8;color:#000}.ghost{border:1px solid #2a2a2a;color:#e8e8e8}.section{padding:16px 0;border-bottom:1px solid #1a1a1a}.section h3{font-size:13.5px;font-weight:600;margin-bottom:2px}.section p{font-size:13px;color:#888;line-height:1.5}.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #141414;font-size:13.5px}.row span{color:#888}.row b{font-weight:600}.bar{height:5px;background:#1c1c1c;border-radius:99px;overflow:hidden;margin:10px 0}.fill{height:100%;background:#e8e8e8;width:0%}.note{font-size:12.5px;color:#777;line-height:1.5;margin-top:8px}.linkbtn{display:block;text-align:center;padding:12px;border:1px solid #2a2a2a;border-radius:8px;color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;margin-top:10px}.ann{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:10px;font-size:13.5px;line-height:1.55}.ann small{color:#777}.logout{width:100%;margin-top:18px;padding:12px;border:1px solid #3a1a1a;border-radius:8px;background:transparent;color:#ff9999;font-weight:600;font-size:13.5px;cursor:pointer}
+/* LEFT DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:40}.overlay.show{display:block}.drawer{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#0e0e0e;border-right:1px solid #222;z-index:50;transition:left .25s ease;padding:18px;overflow:auto}.drawer.open{left:0}.drawer .dTop{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1a1a1a}.drawer .dTop b{font-size:15px}.drawer .dTop button{background:none;border:none;color:#888;font-size:16px;cursor:pointer}.drawer h4{font-size:11px;letter-spacing:1.3px;color:#777;margin:18px 0 8px;text-transform:uppercase}.drawer a{display:block;padding:11px 8px;border-radius:7px;color:#e8e8e8;text-decoration:none;font-size:14px}.drawer a:hover{background:#1a1a1a}.drawer .dUser{font-size:13px;color:#aaa;margin-top:14px}.drawer .dLogout{width:100%;margin-top:16px;padding:11px;border:1px solid #3a1a1a;border-radius:8px;background:transparent;color:#ff9999;font-weight:600;cursor:pointer}</style></head>
 <body>
-<div class="top"><a href="#" onclick="toggleMenu();return false">Menu</a><img src="logo.PNG"><span class="user" id="topUser">@user</span></div>
+<div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>
+<div class="drawer" id="drawer">
+<div class="dTop"><b>O&#122;ark.nz</b><button onclick="toggleMenu(false)">X</button></div>
+<div class="dUser" id="drawerUser">@user</div>
+<h4>Menu</h4>
+<a href="index.html">Dashboard</a>
+<a href="shop.html">Shop</a>
+<a href="topup.html">Top Up</a>
+<a href="orders.html">Orders</a>
+<a href="support.html">Support</a>
+<a href="https://t.me/+BrGOK2TIc8EyZjkx" target="_blank">Community Chat</a>
+<h4>Account</h4>
+<a href="index.html">My Dashboard</a>
+<button class="dLogout" onclick="doLogout()">Log Out</button>
+</div>
+
+<div class="top"><button onclick="toggleMenu(true)">Menu</button><img src="logo.PNG"><div class="topRight"><span id="topUser">@user</span><button onclick="doLogout()">Log Out</button></div></div>
+
 <div class="wrap">
-<div class="bal"><div><small>Available balance</small><div class="amt" id="bal">$0.00</div></div><div style="text-align:right;font-size:12.5px;color:#888;line-height:1.6">Deposited<br><b style="color:#fff" id="depTop">$0.00</b></div></div>
+<div class="welcome"><h1 id="welcomeText">Welcome (@user) To O&#122;ark.nz</h1><p>Your dashboard. Check your balance, orders, rewards and announcements here.</p></div>
+
+<div class="bal"><div><small>Available Balance</small><div class="amt" id="bal">$0.00</div></div><div style="text-align:right;font-size:12.5px;color:#888;line-height:1.6">Deposited<br><b style="color:#fff" id="depTop">$0.00</b></div></div>
+
 <div class="actions"><a class="primary" href="topup.html">Top Up</a><a class="ghost" href="shop.html">Shop</a><a class="ghost" href="orders.html">Orders</a></div>
-<div class="nav" id="mainNav"><a href="index.html" class="active">Overview</a><a href="shop.html">Shop</a><a href="topup.html">Top Up</a><a href="orders.html">Orders</a><a href="support.html">Support</a><a href="https://t.me/+BrGOK2TIc8EyZjkx" target="_blank">Chat</a></div>
-<div id="menuBox" style="display:none" class="section"><h3>Menu</h3><p><a href="shop.html" style="color:#fff">Shop</a> &nbsp;·&nbsp; <a href="topup.html" style="color:#fff">Top Up</a> &nbsp;·&nbsp; <a href="orders.html" style="color:#fff">Orders</a> &nbsp;·&nbsp; <a href="support.html" style="color:#fff">Support</a> &nbsp;·&nbsp; <a href="https://t.me/+BrGOK2TIc8EyZjkx" target="_blank" style="color:#fff">Community Chat</a></p></div>
 
 <div class="section"><h3>Account</h3><p>Your activity at a glance. Balances update after admin approval.</p>
 <div style="margin-top:8px"><div class="row"><span>Orders</span><b id="orders">0</b></div><div class="row"><span>Items purchased</span><b id="cards">0</b></div><div class="row"><span>Total spent</span><b id="spent">$0.00</b></div><div class="row"><span>Total refunded</span><b id="refunded">$0.00</b></div><div class="row" style="border-bottom:none"><span>Total deposited</span><b id="deposited">$0.00</b></div></div></div>
@@ -16,13 +36,35 @@
 
 <div class="section"><h3>Announcements</h3><p>Daily updates, promos and restocks from admin.</p><div id="annBox"></div><a class="linkbtn" href="#" onclick="toggleAnn();return false">View announcements</a></div>
 
-<div class="section"><h3>Community</h3><p>Questions, restock pings and support in the group chat.</p><a class="linkbtn" href="https://t.me/+BrGOK2TIc8EyZjkx" target="_blank">Join Our Chat</a></div>
-<button class="btn" onclick="location.href='shop.html'">Go Shopping</button>
+<div class="section" style="border-bottom:none"><h3>Community</h3><p>Questions, restock pings and support in the group chat.</p><a class="linkbtn" href="https://t.me/+BrGOK2TIc8EyZjkx" target="_blank">Join Our Chat</a></div>
+
+<button class="logout" onclick="doLogout()">Log Out</button>
 </div>
+
 <script>
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
-const session=getSession();if(!session||!session.user)location.href='auth.html';
-const user=session.user;document.getElementById('topUser').textContent='@'+user;
+const session=getSession();
+if(!session||!session.user)location.href='auth.html';
+const user=session.user;
+
+// --- 10 MINUTE AUTO LOGOUT ---
+let lastActive=Date.now();
+function touch(){lastActive=Date.now();localStorage.setItem('ozark_last_active',String(lastActive));}
+['click','touchstart','keydown','scroll','mousemove'].forEach(ev=>{document.addEventListener(ev,touch,{passive:true})});
+setInterval(()=>{
+  if(Date.now()-lastActive > 10*60*1000){
+    localStorage.removeItem('ozark_session');
+    location.href='auth.html';
+  }
+},30000);
+touch();
+
+function doLogout(){localStorage.removeItem('ozark_session');localStorage.removeItem('ozark_last_active');location.href='auth.html';}
+function toggleMenu(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('overlay').classList.toggle('show',open);}
+
+document.getElementById('topUser').textContent='@'+user;
+document.getElementById('drawerUser').textContent='Logged in as @'+user;
+document.getElementById('welcomeText').textContent='Welcome (@'+user+') To O'+'zark.nz';
 function num(k){return parseFloat(localStorage.getItem(k)||'0')}
 const bal=num('ozark_bal_'+user), dep=num('ozark_dep_'+user), spent=num('ozark_spent_'+user), ref=num('ozark_ref_'+user);
 let orders=[];try{orders=JSON.parse(localStorage.getItem('ozark_orders_'+user)||'[]')}catch(e){}
@@ -30,6 +72,5 @@ document.getElementById('bal').textContent='$'+bal.toFixed(2);document.getElemen
 document.getElementById('orders').textContent=orders.length;let cards=0;orders.forEach(o=>{try{cards+=(o.items||[]).length}catch(e){}});document.getElementById('cards').textContent=cards;
 const pts=Math.min(100,Math.floor(dep/25));document.getElementById('pts').textContent=pts;document.getElementById('fill').style.width=pts+'%';document.getElementById('ptsLeft').textContent=pts>=100?'Maxed out.':(60-pts>0?(60-pts)+' pts until rewards unlock.':'Rewards unlocked.');
 const rb=document.getElementById('rewardBox');if(pts>=60){rb.innerHTML='Rewards unlocked. Your referral code: <b style="color:#fff">O&#122;ARK-'+user.toUpperCase()+'-60</b> — VIP support priority + early access.';}else{rb.innerHTML='Next reward at 60 pts — referral code + VIP perks. Deposit $'+((60-pts)*25).toFixed(0)+' more to unlock.';}
-function toggleMenu(){const b=document.getElementById('menuBox');b.style.display=b.style.display==='block'?'none':'block';}
 function toggleAnn(){const b=document.getElementById('annBox');if(b.innerHTML){b.innerHTML='';return;}let ann=[];try{ann=JSON.parse(localStorage.getItem('ozark_ann')||'[]')}catch(e){}if(!ann.length)b.innerHTML='<div class="ann">No announcements yet.</div>';else b.innerHTML=ann.map(a=>'<div class="ann"><b>'+a.title+'</b><br>'+a.text+'<br><small>'+a.date+'</small></div>').join('');}
 </script></body></html>
