@@ -1,31 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Top Up - Ozark</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#0a0a0a;color:#fff;padding:20px}.box{max-width:520px;margin:0 auto}h1{margin-bottom:6px}.bal{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px;text-align:center;margin:12px 0}.card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin:12px 0}.card h3{margin-bottom:8px}.card p{color:#999;font-size:13px;line-height:1.6;word-break:break-all}.card a,.btn{display:block;text-align:center;background:#fff;color:#000;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:15px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff;margin:8px 0}label{font-size:13px;color:#aaa}a.back{color:#888;display:block;text-align:center;margin-top:16px;text-decoration:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style>
-</head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Top Up</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 36px}h2{font-size:21px;margin:18px 0 4px}.sub{color:#888;font-size:13px;line-height:1.5}.balLine{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:13.5px}.balLine span{color:#888}.balLine b{font-size:16px}label{display:block;font-size:12.5px;color:#aaa;margin:16px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:#555}.methodBox{border:1px solid #232323;border-radius:10px;padding:13px;margin-top:10px;font-size:13.5px;line-height:1.6}.methodBox b{font-size:14px}.methodBox .addr{background:#0f0f0f;border:1px solid #222;border-radius:7px;padding:10px;margin-top:8px;word-break:break-all;font-size:13px}.btn{width:100%;padding:13px;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}.ghostbtn{display:block;text-align:center;padding:12px;border:1px solid #2a2a2a;border-radius:8px;color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;margin-top:10px}.note{font-size:12.5px;color:#777;line-height:1.5;margin-top:10px}.msg{margin-top:12px;font-size:13.5px;text-align:center;min-height:18px}.msg.ok{color:#7ddb8a}.msg.error{color:#ff7a7a}.hist{padding:12px 0;border-bottom:1px solid #141414;font-size:13.5px;line-height:1.5}.hist small{color:#888}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11.5px;font-weight:700;margin-top:5px}.pill.processing{background:#2a2210;color:#ffcc66}.pill.complete{background:#122a18;color:#7ddb8a}.pill.denied{background:#2a1212;color:#ff9999}</style></head>
 <body>
-<div class="box">
-<h1>Top Up Balance</h1><p style="color:#999">Logged in as <b id="user"></b></p>
-<div class="bal">Current Balance: <b id="bal">$0.00</b></div>
-<div class="card"><h3>Apple Pay / Card - Instant</h3><p>Tap an amount, pay, then your balance updates after admin confirms. Keep your receipt.</p><div class="grid"><a href="https://buy.stripe.com/7sY6oH3r34pK2w06rB8so00" target="_blank">Top Up $10</a><a href="https://buy.stripe.com/14AeVd5zbf4o3A42bl8so01" target="_blank">Top Up $25</a><a href="https://buy.stripe.com/8x2bJ12mZ8G0c6A6rB8so02" target="_blank">Top Up $50</a><a href="https://buy.stripe.com/7sYcN54v7bSc8UoaHR8so03" target="_blank">Top Up $100</a></div></div>
-<div class="card"><h3>CashApp / Ch1me - Manual Approval</h3><p><b>CashApp:</b> $saintlockedcon or $tanagtb<br><b>Ch1me:</b> $Saintlockbase<br><br>1. Send payment to one of those<br>2. Fill form below with amount + your CashApp / Ch1me name<br>3. Admin approves and adds balance</p></div>
-<div class="card"><h3>Crypto - Manual Approval</h3><p><b>SOL:</b> 2tk82QkRPHYTG1WmPyJQcEYmGNEazVKrUiiHPJ3jCtFH<br><b>BTC:</b> 3QCnokVAVef596eFDitZyVHzcPcu6PggTF<br><b>ETH:</b> 0xb17D7Cdd7e1cbd379ad2dc3E8518A626Faea93FD<br><br>Send, then fill form below.</p></div>
-<div class="card"><h3>Submit Manual Top Up</h3>
-<label>Payment Method</label><select id="method"><option>CashApp</option><option>Ch1me</option><option>SOL</option><option>BTC</option><option>ETH</option><option>Card - $10</option><option>Card - $25</option><option>Card - $50</option><option>Card - $100</option></select>
-<label>Amount ($)</label><input id="amount" type="number" placeholder="ex: 25">
-<label>Your Payment Name / Wallet / Receipt Note</label><input id="note" placeholder="ex: $yourcashapp or tx id">
-<button class="btn" onclick="submitTopup()">Submit for Approval</button><p id="msg" style="text-align:center;margin-top:10px"></p>
+<div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Back</a><img src="logo.PNG"><a href="shop.html">Shop &gt;</a></div></div>
+<div class="wrap">
+<h2>Top Up</h2><p class="sub">Add balance with Apple Pay / Card, or send manually and request approval. Manual top ups stay as Processing until admin approves.</p>
+<div class="balLine"><span>Current balance</span><b id="bal">$0.00</b></div>
+
+<h2 style="font-size:16px;margin-top:18px">Instant — Apple Pay / Card</h2>
+<p class="sub">Tap an amount to pay with Stripe. After payment, your balance is added.</p>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+<button class="ghostbtn" style="flex:1" onclick="alert('Paste your $10 Stripe link in topup.html where it says STRIPE_10')"> $10 </button>
+<button class="ghostbtn" style="flex:1" onclick="alert('Paste your $25 Stripe link in topup.html where it says STRIPE_25')"> $25 </button>
+<button class="ghostbtn" style="flex:1" onclick="alert('Paste your $50 Stripe link in topup.html where it says STRIPE_50')"> $50 </button>
+<button class="ghostbtn" style="flex:1" onclick="alert('Paste your $100 Stripe link in topup.html where it says STRIPE_100')"> $100 </button>
 </div>
-<a class="back" href="index.html">Back to Shop</a>
+<p class="note">To make those buttons real: in 【entity-GitHub¦canonical_name=GitHub】, search topup.html for STRIPE_10 / STRIPE_25 / STRIPE_50 / STRIPE_100 and replace with your real Stripe payment links.</p>
+
+<h2 style="font-size:16px;margin-top:22px">Manual — Request Approval</h2>
+<label>Payment method</label>
+<select id="method" onchange="showMethod()">
+<option value="【entity-Cash App¦canonical_name=Cash App】">【entity-Cash App¦canonical_name=Cash App】</option>
+<option value="【entity-Chime¦canonical_name=Chime】">【entity-Chime¦canonical_name=Chime】</option>
+<option value="SOL">SOL</option>
+<option value="BTC">BTC</option>
+<option value="ETH">ETH</option>
+</select>
+<div id="methodInfo" class="methodBox"></div>
+
+<label>Amount you sent ($)</label><input id="amount" type="number" placeholder="ex: 50">
+<label>Your sender name / handle + transaction ID</label><input id="note" placeholder="ex: @yourname - Cash App receipt #1234">
+<button class="btn" onclick="submitTopup()">Submit Top Up Request</button>
+<div id="msg" class="msg"></div>
+<p class="note">1. Send the money to the address above first. 2. Fill in amount + your sender info. 3. Tap Submit. It will show in Admin instantly and on your Dashboard as Processing.</p>
+
+<h2 style="font-size:16px;margin-top:22px">Your Top Ups</h2>
+<div id="history"></div>
+<a class="ghostbtn" href="index.html">Back to Dashboard</a>
+<a class="ghostbtn" href="shop.html">Back to Shop</a>
 </div>
 <script>
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
 const session=getSession();if(!session||!session.user)location.href='auth.html';
-document.getElementById('user').textContent='@'+session.user;
-function getBal(){return parseFloat(localStorage.getItem('ozark_bal_'+session.user)||'0')}
-document.getElementById('bal').textContent='$'+getBal().toFixed(2);
-function submitTopup(){const method=document.getElementById('method').value;const amount=parseFloat(document.getElementById('amount').value);const note=document.getElementById('note').value.trim();if(!amount||amount<=0)return alert('Enter an amount');let all=[];try{all=JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){}all.unshift({id:Date.now(),user:session.user,method:method,amount:amount,note:note,date:new Date().toLocaleString(),status:'pending'});localStorage.setItem('ozark_topups',JSON.stringify(all));document.getElementById('msg').textContent='Submitted! Wait for admin approval.';document.getElementById('amount').value='';document.getElementById('note').value='';}
-</script>
-</body>
-</html>
+const user=session.user;
+let lastActive=Date.now();
+function touch(){lastActive=Date.now();localStorage.setItem('ozark_last_active',String(lastActive));}
+['click','touchstart','keydown','scroll','mousemove'].forEach(ev=>{document.addEventListener(ev,touch,{passive:true})});
+setInterval(()=>{if(Date.now()-lastActive>10*60*1000){localStorage.removeItem('ozark_session');location.href='auth.html';}},30000);
+touch();
+function getTopups(){try{return JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){return[]}}
+function saveTopups(a){localStorage.setItem('ozark_topups',JSON.stringify(a));}
+function showMethod(){
+  const m=document.getElementById('method').value;
+  const box=document.getElementById('methodInfo');
+  if(m==='Cash App') box.innerHTML='<b>Cash App — Manual Approval</b><br>Send to one of these tags, then submit below.<div class="addr">Cash App: $saintlockedcon<br>or $tanagtb</div>';
+  if(m==='【entity-Chime¦canonical_name=Chime】') box.innerHTML='<b>【entity-Chime¦canonical_name=Chime】 — Manual Approval</b><br>Send to this tag, then submit below.<div class="addr">【entity-Chime¦canonical_name=Chime】: $Saintlockbase</div>';
+  if(m==='SOL') box.innerHTML='<b>SOL — Manual Approval</b><br>Send SOL to this wallet, then submit below.<div class="addr">2tk82QkRPHYTG1WmPyJQcEYmGNEazVKrUiiHPJ3jCtFH</div>';
+  if(m==='BTC') box.innerHTML='<b>BTC — Manual Approval</b><br>Send BTC to this wallet, then submit below.<div class="addr">3QCnokVAVef596eFDitZyVHzcPcu6PggTF</div>';
+  if(m==='ETH') box.innerHTML='<b>ETH — Manual Approval</b><br>Send ETH to this wallet, then submit below.<div class="addr">0xb17D7Cdd7e1cbd379ad2dc3E8518A626Faea93FD</div>';
+}
+showMethod();
+function refresh(){
+  const bal=parseFloat(localStorage.getItem('ozark_bal_'+user)||'0');
+  document.getElementById('bal').textContent='$'+bal.toFixed(2);
+  const mine=getTopups().filter(t=>t.user===user).reverse();
+  const h=document.getElementById('history');
+  if(!mine.length){h.innerHTML='<p style="color:#888;font-size:13px">No top ups yet.</p>';return;}
+  h.innerHTML=mine.map(t=>{
+    let cls='processing', label='Processing';
+    if(t.status==='complete'||t.status==='approved'){cls='complete';label='Complete';}
+    if(t.status==='denied'){cls='denied';label='Denied';}
+    return '<div class="hist"><b>$'+Number(t.amount).toFixed(2)+' — '+t.method+'</b><br><small>'+(t.note||'')+'<br>'+(t.date||'')+'</small><br><span class="pill '+cls+'">Status: '+label+'</span></div>';
+  }).join('');
+}
+function submitTopup(){
+  const method=document.getElementById('method').value;
+  const amount=parseFloat(document.getElementById('amount').value);
+  const note=document.getElementById('note').value.trim();
+  const msg=document.getElementById('msg');
+  if(!amount||amount<=0){msg.textContent='Enter the amount you sent.';msg.className='msg error';return;}
+  if(!note){msg.textContent='Add your sender name / receipt so admin can find it.';msg.className='msg error';return;}
+  const all=getTopups();
+  all.push({id:Date.now(),user:user,amount:amount,method:method,note:note,date:new Date().toLocaleString(),status:'processing'});
+  saveTopups(all);
+  document.getElementById('amount').value='';document.getElementById('note').value='';
+  msg.textContent='Request sent to admin. Status: Processing.';msg.className='msg ok';
+  refresh();
+}
+refresh();
+</script></body></html>
