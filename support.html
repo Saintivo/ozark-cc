@@ -1,9 +1,17 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support - Ozark.cc</title>
-<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}textarea{width:100%;height:120px;padding:12px;background:#121814;color:#fff;border-radius:8px}button{width:100%;padding:14px;background:#3ddc97;border:0;border-radius:8px;font-weight:700}</style></head>
-<body><a href="index.html" style="color:#3ddc97">Back</a><h1>Support</h1><p>Email us: support@ozark.cc</p><textarea id="msg" placeholder="What do you need help with? Include order total / Top Up amount if needed."></textarea><button onclick="send()">Send Ticket</button><p id="done"></p>
-<script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
-const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
-const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
-window.send=async()=>{await supabase.from('support_tickets').insert({user_id:session.user.id,user_email:session.user.email,message:document.getElementById('msg').value});document.getElementById('done').textContent='Ticket sent. We will email you.'}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Support - Ozark</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#0a0a0a;color:#fff;padding:20px}.box{max-width:500px;margin:0 auto}.card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin:12px 0}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff;margin:8px 0}button{width:100%;padding:14px;border:none;border-radius:12px;background:#fff;font-weight:800;cursor:pointer}a{color:#888;display:block;text-align:center;margin-top:16px;text-decoration:none}</style>
+</head>
+<body>
+<div class="box"><h1>Support</h1><p style="color:#999;margin:8px 0">Email: Saintivo.Support@gmail.com</p><div class="card"><input id="subject" placeholder="Subject - ex: Top Up not showing"><textarea id="msg2" rows="5" placeholder="Describe your issue..."></textarea><button onclick="send()">Send Ticket</button><p id="msg" style="text-align:center;margin-top:10px"></p></div><h3 style="margin-top:18px">Your Tickets</h3><div id="list"></div><a href="index.html">← Back to Shop</a></div>
+<script>
+function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
+const session=getSession();if(!session||!session.user)location.href='auth.html';
+function render(){let t=[];try{t=JSON.parse(localStorage.getItem('ozark_tickets')||'[]')}catch(e){}const mine=t.filter(x=>x.user===session.user);const el=document.getElementById('list');el.innerHTML='';if(!mine.length)el.innerHTML='<p style="color:#888">No tickets yet.</p>';mine.forEach(x=>{el.innerHTML+=`<div class="card"><b>${x.subject}</b><p style="color:#999">${x.date}</p><p>${x.text}</p></div>`})}
+function send(){const s=document.getElementById('subject').value.trim();const m=document.getElementById('msg2').value.trim();if(!s||!m)return alert('Fill both fields');let t=[];try{t=JSON.parse(localStorage.getItem('ozark_tickets')||'[]')}catch(e){}t.unshift({user:session.user,subject:s,text:m,date:new Date().toLocaleString()});localStorage.setItem('ozark_tickets',JSON.stringify(t));document.getElementById('msg').textContent='Ticket sent!';document.getElementById('subject').value='';document.getElementById('msg2').value='';render();}
+render();
+</script>
+</body>
+</html>
