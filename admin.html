@@ -9,32 +9,82 @@
 <h2>Pending Top Ups - Approve Here</h2><p style="color:#888;font-size:13px" id="debugLine">Checking...</p><button class="dark" onclick="renderAll()">Refresh List</button><div id="topList"></div>
 <h2>All Top Ups (History)</h2><div id="topHistory"></div>
 <h2>Announcements</h2><input id="annTitle" placeholder="Title - ex: New Drop Friday"><textarea id="annText" placeholder="Text + promo link"></textarea><button onclick="postAnn()">Post announcement</button><div id="annList"></div>
-<h2>Add / Edit Product</h2><input id="pName" placeholder="Product name"><input id="pPrice" type="number" placeholder="Price - ex: 25"><input id="pQty" type="number" placeholder="Quantity / Stock - ex: 20"><input id="pDesc" placeholder="Description"><label>Category</label><select id="pCat"></select><label>Base</label><select id="pBase"></select><button onclick="saveProduct()">Save product</button><button class="dark" onclick="clearForm()">Clear</button>
-<h2>Categories + Bases</h2><input id="newCat" placeholder="New category - ex: CardZ"><button onclick="addCat()">Add category</button><br><br><select id="catForBase"></select><input id="newBase" placeholder="New base - ex: US-TOP"><button onclick="addBase()">Add base</button><div id="catList"></div>
-<h2>All Products</h2><div id="prodList"></div>
+
+<h2>Bases — NAME | HIT RATE | PRICE</h2>
+<p style="color:#888;font-size:13px">Add a base here. Stock = how many listings are in that base. Price = base price shown on Shop.</p>
+<input id="newBaseName" placeholder="Base Name - ex: US-TOP">
+<input id="newBaseStock" type="number" placeholder="Stock - ex: 150">
+<input id="newBasePrice" type="number" placeholder="Price - ex: 25">
+<button onclick="addBase()">Add Base</button>
+<button class="dark" onclick="clearBaseForm()">Clear</button>
+<div id="baseList"></div>
+
+<h2>Add / Edit Listing</h2>
+<p style="color:#888;font-size:13px">Format: CARD NUMBER | BIN | BRAND | TYPE | LEVEL | ISSUER | COUNTRY | ZIP | STATE | BASE | PRICE</p>
+<input id="pName" placeholder="ITEM NAME">
+<input id="pSize" placeholder="SIZE - ex: M, 10, OS">
+<input id="pBrand" placeholder="BRAND">
+<input id="pColor" placeholder="COLOR - ex: Black">
+<input id="pMaterial" placeholder="MATERIAL - ex: Cotton">
+<input id="pOwner" placeholder="BRAND OWNER">
+<input id="pDesigner" placeholder="DESIGNER">
+<input id="pQty" type="number" placeholder="STOCK - ex: 20">
+<input id="pMin" type="number" placeholder="MIN PURCHASE - ex: 1">
+<label>BASE</label><select id="pBase"></select>
+<input id="pPrice" type="number" placeholder="PRICE - ex: 25">
+<input id="pDesc" placeholder="Description (optional)">
+<button onclick="saveProduct()">Save Listing</button><button class="dark" onclick="clearForm()">Clear</button>
+<h2>All Listings</h2><div id="prodList"></div>
 <h2>Support Tickets</h2><div id="tickList"></div>
 <button class="dark" onclick="lockOut()">Lock admin</button>
 </div></div>
 <script>
-let editId=null;
-function getStore(){try{let s=JSON.parse(localStorage.getItem('ozark_store')||'null');if(!s){s={cats:[{name:'CardZ',bases:['US-TOP']}],products:[]};localStorage.setItem('ozark_store',JSON.stringify(s));}return s;}catch(e){return{cats:[{name:'CardZ',bases:['US-TOP']}],products:[]}}}
+let editId=null; let editBaseName=null;
+function getStore(){try{let s=JSON.parse(localStorage.getItem('ozark_store')||'null');if(!s){s={cats:[{name:'Main',bases:[{name:'US-TOP',stock:0,price:0}]}],products:[]};localStorage.setItem('ozark_store',JSON.stringify(s));}return s;}catch(e){return{cats:[{name:'Main',bases:[]}],products:[]}}}
 function saveStore(s){localStorage.setItem('ozark_store',JSON.stringify(s))}
 function getTopups(){try{return JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){return[]}}
 function saveTopups(a){localStorage.setItem('ozark_topups',JSON.stringify(a));}
+function normStore(){
+  let s=getStore();let changed=false;
+  s.cats.forEach(c=>{if(!c.bases)c.bases=[];c.bases=c.bases.map(b=>{if(typeof b==='string'){changed=true;return{name:b,stock:0,price:0}}return b;});});
+  if(changed)saveStore(s);return s;
+}
 if(localStorage.getItem('ozark_admin')==='yes'){showPanel();}
 function unlock(){if(document.getElementById('pw').value==='48SAINTS'){localStorage.setItem('ozark_admin','yes');showPanel();}else{document.getElementById('lockMsg').textContent='Wrong password.';}}
 function showPanel(){document.getElementById('lock').style.display='none';document.getElementById('panel').style.display='block';renderAll();}
 function lockOut(){localStorage.removeItem('ozark_admin');location.reload();}
 function postAnn(){const t=document.getElementById('annTitle').value.trim();const x=document.getElementById('annText').value.trim();if(!t||!x)return alert('Fill title + text');let a=[];try{a=JSON.parse(localStorage.getItem('ozark_ann')||'[]')}catch(e){}a.unshift({title:t,text:x,date:new Date().toLocaleString()});localStorage.setItem('ozark_ann',JSON.stringify(a));document.getElementById('annTitle').value='';document.getElementById('annText').value='';renderAll();}
-function addCat(){const n=document.getElementById('newCat').value.trim();if(!n)return;let s=getStore();if(s.cats.find(c=>c.name===n))return alert('Category exists');s.cats.push({name:n,bases:[]});saveStore(s);document.getElementById('newCat').value='';renderAll();}
-function addBase(){const cat=document.getElementById('catForBase').value;const b=document.getElementById('newBase').value.trim();if(!b)return;let s=getStore();const c=s.cats.find(x=>x.name===cat);if(c.bases.includes(b))return alert('Base exists');c.bases.push(b);saveStore(s);document.getElementById('newBase').value='';renderAll();}
-function delCat(name){if(!confirm('Delete category '+name+' and its products?'))return;let s=getStore();s.cats=s.cats.filter(c=>c.name!==name);s.products=s.products.filter(p=>p.cat!==name);saveStore(s);renderAll();}
-function delBase(cat,base){if(!confirm('Delete base '+base+'?'))return;let s=getStore();const c=s.cats.find(x=>x.name===cat);c.bases=c.bases.filter(b=>b!==base);s.products=s.products.filter(p=>!(p.cat===cat&&p.base===base));saveStore(s);renderAll();}
-function saveProduct(){const name=document.getElementById('pName').value.trim();const price=parseFloat(document.getElementById('pPrice').value);const qty=parseInt(document.getElementById('pQty').value);const desc=document.getElementById('pDesc').value.trim();const cat=document.getElementById('pCat').value;const base=document.getElementById('pBase').value;if(!name||!price||isNaN(qty))return alert('Fill name, price, qty');let s=getStore();if(editId){const p=s.products.find(x=>x.id===editId);p.name=name;p.price=price;p.qty=qty;p.desc=desc;p.cat=cat;p.base=base;}else{s.products.push({id:Date.now(),name:name,price:price,qty:qty,desc:desc,cat:cat,base:base});}saveStore(s);clearForm();renderAll();}
-function clearForm(){editId=null;['pName','pPrice','pQty','pDesc'].forEach(id=>document.getElementById(id).value='');}
-function editProd(id){let s=getStore();const p=s.products.find(x=>x.id===id);editId=id;document.getElementById('pName').value=p.name;document.getElementById('pPrice').value=p.price;document.getElementById('pQty').value=p.qty;document.getElementById('pDesc').value=p.desc;document.getElementById('pCat').value=p.cat;refreshBases();document.getElementById('pBase').value=p.base;window.scrollTo(0,0);}
-function delProd(id){if(!confirm('Remove this product?'))return;let s=getStore();s.products=s.products.filter(p=>p.id!==id);saveStore(s);renderAll();}
-function refreshBases(){const s=getStore();const cat=document.getElementById('pCat').value;const c=s.cats.find(x=>x.name===cat);document.getElementById('pBase').innerHTML=(c?c.bases:[]).map(b=>'<option>'+b+'</option>').join('');}
+function clearBaseForm(){editBaseName=null;['newBaseName','newBaseStock','newBasePrice'].forEach(id=>document.getElementById(id).value='');}
+function addBase(){
+  const name=document.getElementById('newBaseName').value.trim();
+  const stock=parseInt(document.getElementById('newBaseStock').value||'0');
+  const price=parseFloat(document.getElementById('newBasePrice').value||'0');
+  if(!name)return alert('Enter base name');
+  let s=normStore();let cat=s.cats[0];
+  if(editBaseName){
+    let b=cat.bases.find(x=>x.name===editBaseName);if(b){b.name=name;b.stock=stock;b.price=price;}
+    s.products.forEach(p=>{if(p.base===editBaseName)p.base=name;});
+  } else {
+    if(cat.bases.find(x=>x.name===name))return alert('Base already exists');
+    cat.bases.push({name:name,stock:stock,price:price});
+  }
+  saveStore(s);clearBaseForm();renderAll();
+}
+function editBase(name){let s=normStore();let b=s.cats[0].bases.find(x=>x.name===name);if(!b)return;editBaseName=name;document.getElementById('newBaseName').value=b.name;document.getElementById('newBaseStock').value=b.stock;document.getElementById('newBasePrice').value=b.price;window.scrollTo(0,0);}
+function delBase(name){if(!confirm('Delete base '+name+'? Listings in it will be removed.'))return;let s=normStore();s.cats[0].bases=s.cats[0].bases.filter(b=>b.name!==name);s.products=s.products.filter(p=>p.base!==name);saveStore(s);renderAll();}
+function saveProduct(){
+  const name=document.getElementById('pName').value.trim();
+  const price=parseFloat(document.getElementById('pPrice').value);
+  const qty=parseInt(document.getElementById('pQty').value);
+  if(!name||isNaN(price)||isNaN(qty))return alert('Fill ITEM NAME, STOCK, PRICE');
+  const data={name:name,size:document.getElementById('pSize').value.trim(),brand:document.getElementById('pBrand').value.trim(),color:document.getElementById('pColor').value.trim(),material:document.getElementById('pMaterial').value.trim(),owner:document.getElementById('pOwner').value.trim(),designer:document.getElementById('pDesigner').value.trim(),qty:qty,minPurchase:parseInt(document.getElementById('pMin').value||'1'),base:document.getElementById('pBase').value,price:price,desc:document.getElementById('pDesc').value.trim(),cat:'Main'};
+  let s=normStore();
+  if(editId){let p=s.products.find(x=>x.id===editId);Object.assign(p,data);}else{s.products.push(Object.assign({id:Date.now()},data));}
+  saveStore(s);clearForm();renderAll();
+}
+function clearForm(){editId=null;['pName','pSize','pBrand','pColor','pMaterial','pOwner','pDesigner','pQty','pMin','pPrice','pDesc'].forEach(id=>document.getElementById(id).value='');}
+function editProd(id){let s=normStore();const p=s.products.find(x=>x.id===id);editId=id;document.getElementById('pName').value=p.name||'';document.getElementById('pSize').value=p.size||'';document.getElementById('pBrand').value=p.brand||'';document.getElementById('pColor').value=p.color||'';document.getElementById('pMaterial').value=p.material||'';document.getElementById('pOwner').value=p.owner||'';document.getElementById('pDesigner').value=p.designer||'';document.getElementById('pQty').value=p.qty;document.getElementById('pMin').value=p.minPurchase||1;document.getElementById('pBase').value=p.base;document.getElementById('pPrice').value=p.price;document.getElementById('pDesc').value=p.desc||'';window.scrollTo(0,0);}
+function delProd(id){if(!confirm('Remove this listing?'))return;let s=normStore();s.products=s.products.filter(p=>p.id!==id);saveStore(s);renderAll();}
 function approveTop(id){
   let all=getTopups();const t=all.find(x=>x.id===id);if(!t)return;
   if(t.status==='complete'||t.status==='approved'){alert('Already approved.');return;}
@@ -42,17 +92,15 @@ function approveTop(id){
   t.status='complete';saveTopups(all);
   const bk='ozark_bal_'+t.user;localStorage.setItem(bk,String(parseFloat(localStorage.getItem(bk)||'0')+Number(t.amount)));
   const dk='ozark_dep_'+t.user;localStorage.setItem(dk,String(parseFloat(localStorage.getItem(dk)||'0')+Number(t.amount)));
-  alert('Approved '+t.amount+' for @'+t.user+' - balance updated.');
-  renderAll();
+  alert('Approved '+t.amount+' for @'+t.user+' - balance updated.');renderAll();
 }
 function denyTop(id){let all=getTopups();const t=all.find(x=>x.id===id);if(!t)return;t.status='denied';saveTopups(all);renderAll();}
 function renderAll(){
-  const s=getStore();
-  document.getElementById('pCat').innerHTML=s.cats.map(c=>'<option>'+c.name+'</option>').join('');
-  document.getElementById('catForBase').innerHTML=s.cats.map(c=>'<option>'+c.name+'</option>').join('');
-  refreshBases();
-  document.getElementById('catList').innerHTML=s.cats.map(c=>'<div class="item"><b>'+c.name+'</b> <button class="red" onclick="delCat(\''+c.name+'\')">Delete</button><br><small>'+c.bases.map(b=>b+' [x]').join(' - ')+'</small><br>'+c.bases.map(b=>'<a href="#" onclick="delBase(\''+c.name+'\',\''+b+'\');return false" style="color:#ff9999;font-size:12px">Remove '+b+'</a> ').join('')+'</div>').join('');
-  document.getElementById('prodList').innerHTML=s.products.length?s.products.map(p=>'<div class="item"><b>'+p.name+'</b> - '+p.price+' - Stock: '+p.qty+'<br><small>'+p.cat+' / '+p.base+' - '+p.desc+'</small><br><button onclick="editProd('+p.id+')">Edit</button><button class="red" onclick="delProd('+p.id+')">Remove</button></div>').join(''):'<p style="color:#888;font-size:13px">No products yet.</p>';
+  const s=normStore();
+  const bases=s.cats[0].bases||[];
+  document.getElementById('pBase').innerHTML=bases.map(b=>'<option>'+b.name+'</option>').join('')||'<option>US-TOP</option>';
+  document.getElementById('baseList').innerHTML=bases.length?bases.map(b=>'<div class="item"><b>'+b.name+' | '+b.stock+' | '+Number(b.price).toFixed(2)+'</b><br><small>NAME | STOCK | PRICE</small><br><button onclick="editBase(\''+b.name.replace(/'/g,'')+'\')">Edit</button><button class="red" onclick="delBase(\''+b.name.replace(/'/g,'')+'\')">Remove</button></div>').join(''):'<p style="color:#888;font-size:13px">No bases yet.</p>';
+  document.getElementById('prodList').innerHTML=s.products.length?s.products.map(p=>'<div class="item"><b>'+p.name+' | '+(p.size||'-')+' | '+(p.brand||'-')+' | '+(p.color||'-')+' | '+(p.material||'-')+' | '+(p.owner||'-')+' | '+(p.designer||'-')+' | '+p.qty+' | '+(p.minPurchase||1)+' | '+(p.base||'-')+' | '+Number(p.price).toFixed(2)+'</b><br><small>'+(p.desc||'')+'</small><br><button onclick="editProd('+p.id+')">Edit</button><button class="red" onclick="delProd('+p.id+')">Remove</button></div>').join(''):'<p style="color:#888;font-size:13px">No listings yet.</p>';
   let ann=[];try{ann=JSON.parse(localStorage.getItem('ozark_ann')||'[]')}catch(e){}
   document.getElementById('annList').innerHTML=ann.map(a=>'<div class="item"><b>'+a.title+'</b><br>'+a.text+'<br><small>'+a.date+'</small></div>').join('');
   let tops=getTopups();
@@ -67,5 +115,4 @@ function renderAll(){
   let tick=[];try{tick=JSON.parse(localStorage.getItem('ozark_tickets')||'[]')}catch(e){}
   document.getElementById('tickList').innerHTML=tick.length?tick.map(t=>'<div class="item"><b>@'+t.user+' - '+t.subject+'</b><br>'+t.text+'</div>').join(''):'<p style="color:#888;font-size:13px">No tickets.</p>';
 }
-document.getElementById('pCat').addEventListener('change',refreshBases);
 </script></body></html>
