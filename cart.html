@@ -1,21 +1,21 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cart - Ozark.cc</title>
-<style>body{font-family:system-ui;background:#0a0f0b;color:#fff;padding:16px}button{width:100%;padding:14px;background:#3ddc97;border:0;border-radius:8px;font-weight:700;margin-top:12px}.row{background:#121814;padding:12px;border-radius:8px;margin-bottom:8px}</style></head>
-<body><a href="index.html" style="color:#3ddc97">Back</a><h1>Cart</h1><p>Balance: <b id="bal"></b></p><div id="list"></div><h2 id="total"></h2><button onclick="checkout()">Checkout With Balance</button><p id="msg"></p>
-<script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
-const supabase=createClient('https://misdfojnmjvcmowpondh.supabase.co','sb_publishable_L8VgEbQ0kNN72oy9wA2WtA_A7FDAg3D')
-const {data:{session}}=await supabase.auth.getSession(); if(!session) location.href='auth.html';
-const cart=JSON.parse(localStorage.getItem('cart')||'[]');
-let total=cart.reduce((s,i)=>s+Number(i.price),0);
-document.getElementById('list').innerHTML=cart.map(c=>`<div class="row">${c.name} - $${c.price}</div>`).join('')||'Cart empty';
-document.getElementById('total').textContent='Total: $'+total.toFixed(2);
-const {data:prof}=await supabase.from('profiles').select('balance').eq('id',session.user.id).single(); document.getElementById('bal').textContent='$'+prof.balance.toFixed(2);
-window.checkout=async()=>{
-  if(cart.length===0) return alert('Cart empty');
-  if(prof.balance<total) return alert('Not enough balance. Go to Top Up.');
-  const {data:order}=await supabase.from('orders').insert({user_id:session.user.id,total:total,status:'completed'}).select().single();
-  for(let item of cart){ await supabase.from('order_items').insert({order_id:order.id,product_name:item.name,price:item.price,quantity:1}); }
-  await supabase.from('profiles').update({balance:prof.balance-total}).eq('id',session.user.id);
-  localStorage.removeItem('cart'); document.getElementById('msg').textContent='Order complete! Check Orders page.'; location.href='orders.html';
-}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cart - Ozark</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}body{background:#0a0a0a;color:#fff;padding:20px}.box{max-width:500px;margin:0 auto}.card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:14px;margin:10px 0;display:flex;justify-content:space-between}button{padding:12px 16px;border:none;border-radius:10px;background:#fff;font-weight:800;cursor:pointer}.big{width:100%;padding:15px;font-size:16px;margin-top:14px}a{color:#888;display:block;text-align:center;margin-top:16px;text-decoration:none}.bal{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px;text-align:center;margin:12px 0}</style>
+</head>
+<body>
+<div class="box"><h1>Your Cart</h1><div class="bal">Balance: <b id="bal">$0.00</b> • <a href="topup.html" style="display:inline;color:#fff">Top Up →</a></div><div id="items"></div><h2 id="total" style="margin:14px 0">Total: $0.00</h2><button class="big" onclick="checkout()">Checkout with Balance</button><button class="big" onclick="clearCart()" style="background:#222;color:#fff">Clear Cart</button><a href="index.html">← Back to Shop</a><p id="msg" style="text-align:center;margin-top:12px"></p></div>
+<script>
+function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
+const session=getSession();if(!session||!session.user)location.href='auth.html';
+function getCart(){try{return JSON.parse(localStorage.getItem('ozark_cart_'+session.user)||'[]')}catch(e){return[]}}
+function getBal(){return parseFloat(localStorage.getItem('ozark_bal_'+session.user)||'0')}
+function render(){const cart=getCart();const el=document.getElementById('items');let total=0;el.innerHTML='';if(!cart.length)el.innerHTML='<p style="color:#888">Cart is empty.</p>';cart.forEach((p,i)=>{total+=p.price;el.innerHTML+=`<div class="card"><span>${p.name}</span><span>$${p.price.toFixed(2)} <a href="#" onclick="removeItem(${i});return false" style="color:#ff6b6b;display:inline;margin:0">×</a></span></div>`});document.getElementById('total').textContent='Total: $'+total.toFixed(2);document.getElementById('bal').textContent='$'+getBal().toFixed(2);}
+function removeItem(i){const c=getCart();c.splice(i,1);localStorage.setItem('ozark_cart_'+session.user,JSON.stringify(c));render();}
+function clearCart(){localStorage.setItem('ozark_cart_'+session.user,'[]');render();}
+function checkout(){const cart=getCart();if(!cart.length)return alert('Cart is empty');const total=cart.reduce((s,p)=>s+p.price,0);let bal=getBal();if(bal<total){document.getElementById('msg').textContent='Not enough balance. Top up $'+(total-bal).toFixed(2)+' more.';return;}bal-=total;localStorage.setItem('ozark_bal_'+session.user,String(bal));let orders=[];try{orders=JSON.parse(localStorage.getItem('ozark_orders_'+session.user)||'[]')}catch(e){}orders.unshift({id:Date.now(),items:cart,total:total,date:new Date().toLocaleString(),status:'Completed'});localStorage.setItem('ozark_orders_'+session.user,JSON.stringify(orders));localStorage.setItem('ozark_cart_'+session.user,'[]');alert('Order placed! Check Orders page.');location.href='orders.html';}
+render();
+</script>
+</body>
+</html>
