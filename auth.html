@@ -12,7 +12,13 @@ function getUsers(){try{return JSON.parse(localStorage.getItem('ozark_users')||'
 function saveUsers(u){localStorage.setItem('ozark_users',JSON.stringify(u))}
 function setMsg(t,ok){const m=document.getElementById('msg');m.textContent=t;m.className='msg '+(ok?'ok':'error')}
 function clean(n){return n.trim().toLowerCase()}
-function doSignup(){const user=clean(document.getElementById('signup-user').value);const p1=document.getElementById('signup-pass').value;const p2=document.getElementById('signup-pass2').value;if(user.length<3)return setMsg('Username needs at least 3 letters.');if(p1.length<4)return setMsg('Password needs at least 4 characters.');if(p1!==p2)return setMsg('Passwords do not match.');const users=getUsers();if(users[user])return setMsg('That username is taken.');users[user]={pass:p1,created:Date.now()};saveUsers(users);localStorage.setItem('ozark_session',JSON.stringify({user:user,at:Date.now()}));setMsg('Account created.',true);setTimeout(()=>location.href='index.html',600);}
-function doLogin(){const user=clean(document.getElementById('login-user').value);const pass=document.getElementById('login-pass').value;const users=getUsers();if(!users[user])return setMsg('No account with that username.');if(users[user].pass!==pass)return setMsg('Wrong password.');localStorage.setItem('ozark_session',JSON.stringify({user:user,at:Date.now()}));setMsg('Welcome back.',true);setTimeout(()=>location.href='index.html',500);}
-try{const s=JSON.parse(localStorage.getItem('ozark_session')||'null');if(s&&s.user)location.href='index.html';}catch(e){}
+function markActive(){localStorage.setItem('ozark_last_active',String(Date.now()));}
+function doSignup(){const user=clean(document.getElementById('signup-user').value);const p1=document.getElementById('signup-pass').value;const p2=document.getElementById('signup-pass2').value;if(user.length<3)return setMsg('Username needs at least 3 letters.');if(p1.length<4)return setMsg('Password needs at least 4 characters.');if(p1!==p2)return setMsg('Passwords do not match.');const users=getUsers();if(users[user])return setMsg('That username is taken.');users[user]={pass:p1,created:Date.now()};saveUsers(users);localStorage.setItem('ozark_session',JSON.stringify({user:user,at:Date.now()}));markActive();setMsg('Account created.',true);setTimeout(()=>location.href='index.html',600);}
+function doLogin(){const user=clean(document.getElementById('login-user').value);const pass=document.getElementById('login-pass').value;const users=getUsers();if(!users[user])return setMsg('No account with that username.');if(users[user].pass!==pass)return setMsg('Wrong password.');localStorage.setItem('ozark_session',JSON.stringify({user:user,at:Date.now()}));markActive();setMsg('Welcome back.',true);setTimeout(()=>location.href='index.html',500);}
+try{
+  const last = parseInt(localStorage.getItem('ozark_last_active')||'0');
+  if(last && Date.now()-last > 10*60*1000){ localStorage.removeItem('ozark_session'); localStorage.removeItem('ozark_last_active'); }
+  const s=JSON.parse(localStorage.getItem('ozark_session')||'null');
+  if(s&&s.user)location.href='index.html';
+}catch(e){}
 </script></body></html>
