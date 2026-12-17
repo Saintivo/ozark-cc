@@ -1,18 +1,96 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Orders - Ozark</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px}input{width:100%;padding:12px;border-radius:9px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none;margin-top:14px}.card{border:1px solid #232323;border-radius:10px;padding:13px;margin-top:12px;font-size:13.5px;line-height:1.6}.card b{font-size:14.5px}.card small{color:#888}.btn{padding:10px 14px;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;margin-top:8px;font-size:13px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;overflow-y:auto}.modalBox{max-width:560px;margin:20px auto;background:#0d0d0d;border:1px solid #232323;border-radius:12px;padding:18px}.closeBtn{float:right;background:none;border:none;color:#aaa;font-size:20px;cursor:pointer}pre{white-space:pre-wrap;font-size:13.5px;line-height:1.6;margin-top:12px;background:#101010;border:1px solid #232323;border-radius:8px;padding:12px}
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a}.topbarInner{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px}.order{border:1px solid #232323;border-radius:12px;padding:14px;margin-top:14px}.orderTop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.orderTop b{font-size:15px}.orderTop small{color:#888;font-size:12.5px;display:block;margin-top:3px}.pill{border:1px solid #2a2a2a;border-radius:20px;padding:3px 8px;font-size:11.5px;color:#7ddb8a}.item{border-top:1px solid #141414;margin-top:12px;padding-top:12px}.item b{font-size:14.5px}.item small{color:#888;font-size:12.5px;display:block;margin-top:2px}
+.contentBox{border:1px solid #2a2a2a;background:#0e0e0e;border-radius:10px;padding:12px;margin-top:10px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.contentBox a{color:#5aa9ff;word-break:break-all}
+.btnRow{display:flex;gap:8px;margin-top:10px}
+.copyBtn{flex:1;padding:11px;border-radius:9px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;font-size:13.5px}
+.saveBtn{flex:1;padding:11px;border-radius:9px;background:#101010;color:#fff;border:1px solid #2a2a2a;cursor:pointer;font-size:13.5px}
+.empty{text-align:center;color:#888;padding:40px 10px;font-size:14px;line-height:1.6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e8e8e8;color:#000;padding:10px 16px;border-radius:20px;font-size:13.5px;font-weight:600;z-index:200;display:none}
 </style></head>
-<body><div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Back</a><img src="logo.PNG"><a href="shop.html">Shop &gt;</a></div></div>
-<div class="wrap"><h1>Orders</h1><p class="sub">Your purchased courses. Tap View Content to see the course.</p><input id="search" placeholder="Search order, course, code..." oninput="render()"><div id="list"></div><p id="empty" class="sub" style="margin-top:20px;text-align:center;display:none">No orders yet.</p></div>
-<div class="modal" id="viewModal" onclick="if(event.target===this)closeView()"><div class="modalBox"><button class="closeBtn" onclick="closeView()">X</button><h3 id="viewTitle"></h3><pre id="viewBody"></pre><button class="btn" style="width:100%" onclick="copyContent()">Copy Content</button><button class="btn" style="width:100%;background:#1a1a1a;color:#fff;border:1px solid #2a2a2a" onclick="saveContent()">Save As Text File</button></div></div>
+<body>
+<div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Home</a><img src="logo.PNG"><a href="shop.html">Shop &gt;</a></div></div>
+<div class="wrap"><h1>Orders</h1><p class="sub" id="who"></p><div id="list"></div><div id="empty" class="empty" style="display:none">No orders yet.<br><a href="shop.html" style="color:#fff">Go to Shop &gt;</a></div></div>
+<div class="toast" id="toast"></div>
 <script>
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
-const session=getSession();if(!session||!session.user)location.href='auth.html';const user=session.user;
-let currentContent='';let currentTitle='';
-function render(){let orders=JSON.parse(localStorage.getItem('ozark_orders')||'[]').filter(o=>o.user===user);let q=(document.getElementById('search').value||'').toLowerCase();orders=orders.filter(o=>JSON.stringify(o).toLowerCase().includes(q));document.getElementById('empty').style.display=orders.length?'none':'block';document.getElementById('list').innerHTML=orders.slice().reverse().map(o=>'<div class="card"><b>'+o.id+' - $'+Number(o.total||0).toFixed(2)+'</b><br><small>'+(o.date||'')+'</small>'+o.items.map((it,idx)=>'<div style="border-top:1px solid #1a1a1a;margin-top:10px;padding-top:10px"><b>'+it.name+' | '+it.code+'</b><br><small>Base: '+it.base+' | Qty: '+it.qty+'</small><br><button class="btn" onclick="viewContent(\''+o.id+'\','+idx+')">View Content</button></div>').join('')+'</div>').join('');}
-function viewContent(orderId,idx){let orders=JSON.parse(localStorage.getItem('ozark_orders')||'[]');let o=orders.find(x=>x.id===orderId);let it=o.items[idx];currentTitle=it.courseTitle||it.name;currentContent=it.content||'No content saved for this item.';document.getElementById('viewTitle').textContent=currentTitle;document.getElementById('viewBody').textContent=currentContent;document.getElementById('viewModal').style.display='block';}
-function closeView(){document.getElementById('viewModal').style.display='none';}
-function copyContent(){navigator.clipboard.writeText(currentContent).then(()=>alert('Copied'));}
-function saveContent(){let blob=new Blob([currentContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(currentTitle||'course')+'.txt';a.click();}
+const session=getSession();if(!session||!session.user)location.href='auth.html';
+const user=String(session.user||'').trim(); const userKey=user.toLowerCase();
+document.getElementById('who').textContent='Signed in as @'+user;
+let lastActive=Date.now();function touch(){lastActive=Date.now();}['click','touchstart','keydown','scroll'].forEach(ev=>{document.addEventListener(ev,touch,{passive:true})});setInterval(()=>{if(Date.now()-lastActive>10*60*1000){localStorage.removeItem('ozark_session');location.href='auth.html';}},30000);
+function getOrders(){try{return JSON.parse(localStorage.getItem('ozark_orders')||'[]')}catch(e){return[]}}
+function getProducts(){try{return JSON.parse(localStorage.getItem('ozark_products')||'[]')}catch(e){return[]}}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>{t.style.display='none'},1800);}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function getContentFor(item){
+  let merged={};
+  const keys=['courseTitle','title','accessLink','link','url','login','loginCode','code','username','password','modules','instructions','deliveryContent','privateContent','content','details','delivery','private'];
+  keys.forEach(k=>{ if(item[k]!==undefined && item[k]!==null && String(item[k]).trim()!=='') merged[k]=item[k]; });
+  if(Object.keys(merged).length===0){
+    const p=getProducts().find(x=>String(x.id)===String(item.id));
+    if(p){ keys.forEach(k=>{ if(p[k]!==undefined && p[k]!==null && String(p[k]).trim()!=='') merged[k]=p[k]; }); }
+  }
+  try{
+    const store=JSON.parse(localStorage.getItem('ozark_delivery')||'{}');
+    const d=store[item.id]||store[item.code]||null;
+    if(d && typeof d==='object'){ keys.forEach(k=>{ if(d[k]) merged[k]=d[k]; }); if(typeof d==='string' && d.trim()) merged.deliveryContent=d; }
+  }catch(e){}
+  return merged;
+}
+function buildContentText(c){
+  let lines=[];
+  if(c.courseTitle) lines.push('Title: '+c.courseTitle);
+  if(c.title && c.title!==c.courseTitle) lines.push('Title: '+c.title);
+  if(c.accessLink) lines.push('Access Link: '+c.accessLink);
+  if(c.link) lines.push('Link: '+c.link);
+  if(c.url) lines.push('URL: '+c.url);
+  if(c.login) lines.push('Login: '+c.login);
+  if(c.loginCode) lines.push('Login / Code: '+c.loginCode);
+  if(c.username) lines.push('Username: '+c.username);
+  if(c.password) lines.push('Password: '+c.password);
+  if(c.modules) lines.push('\nModules:\n'+c.modules);
+  if(c.instructions) lines.push('\nInstructions:\n'+c.instructions);
+  if(c.deliveryContent) lines.push('\n'+c.deliveryContent);
+  if(c.privateContent) lines.push('\n'+c.privateContent);
+  if(c.content) lines.push('\n'+c.content);
+  if(c.details) lines.push('\n'+c.details);
+  if(c.delivery && typeof c.delivery==='string') lines.push('\n'+c.delivery);
+  if(c.private && typeof c.private==='string') lines.push('\n'+c.private);
+  return lines.join('\n').trim();
+}
+function copyText(id){
+  const el=document.getElementById('content-'+id); if(!el) return;
+  const txt=el.dataset.plain||el.innerText||'';
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(()=>showToast('Copied')); }
+  else{ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Copied'); }
+}
+function saveText(id, fname){
+  const el=document.getElementById('content-'+id); if(!el) return;
+  const txt=el.dataset.plain||el.innerText||'';
+  const blob=new Blob([txt],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(fname||'ozark-content')+'.txt'; a.click(); URL.revokeObjectURL(a.href); showToast('Saved');
+}
+function render(){
+  const all=getOrders().filter(o=>{ const ou=String(o.user||'').toLowerCase(); return ou===userKey || String(o.user||'')===user; });
+  const listEl=document.getElementById('list');
+  if(!all.length){ document.getElementById('empty').style.display='block'; listEl.innerHTML=''; return; }
+  document.getElementById('empty').style.display='none';
+  listEl.innerHTML=all.map((o,oi)=>{
+    const date=o.date ? new Date(o.date).toLocaleString() : '';
+    const items=(o.items||[]).map((it,ii)=>{
+      const uid='o'+oi+'i'+ii;
+      const c=getContentFor(it);
+      const text=buildContentText(c);
+      let contentHtml='';
+      if(text){
+        contentHtml='<div class="contentBox" id="content-'+uid+'" data-plain="'+esc(text).replace(/"/g,'&quot;')+'">'+esc(text).replace(/\n/g,'<br>')+'</div><div class="btnRow"><button class="copyBtn" onclick="copyText(\''+uid+'\')">Copy Content</button><button class="saveBtn" onclick="saveText(\''+uid+'\',\''+esc((it.name||'course').replace(/[^a-z0-9]/gi,'-'))+'\')">Save Content</button></div>';
+      } else {
+        contentHtml='<div class="contentBox" style="color:#888">No content has been saved for this item yet.<br><small>Admin: check that this product has Access Link / Login / Modules / Instructions saved in admin.</small></div>';
+      }
+      return '<div class="item"><b>'+esc(it.name||'Course')+'</b><small>Code: '+esc(it.code||'-')+' | Base: '+esc(it.base||'US-TOP')+' | Qty: '+(it.qty||1)+' | $'+Number(it.price||0).toFixed(2)+'</small>'+contentHtml+'</div>';
+    }).join('');
+    return '<div class="order"><div class="orderTop"><div><b>Order '+(o.id||'')+'</b><small>'+date+' | Total: $'+Number(o.total||0).toFixed(2)+'</small></div><span class="pill">'+(o.status||'Completed')+'</span></div>'+items+'</div>';
+  }).join('');
+}
 render();
 </script></body></html>
