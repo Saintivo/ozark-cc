@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Shop - Ozark</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px;line-height:1.5}.balRow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}.balRow a{color:#fff}.balRow b{font-size:16px}input[type=text]{width:100%;padding:12px;border-radius:9px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none;margin-top:14px}.baseBtn{width:100%;padding:13px 12px;border:1px solid #2a2a2a;border-radius:9px;background:#101010;color:#fff;font-size:14px;text-align:left;cursor:pointer;margin-top:12px;display:flex;justify-content:space-between;align-items:center}.baseBtn span{color:#888}.filterBtn{width:100%;padding:12px;border-radius:9px;background:#101010;color:#fff;border:1px solid #2a2a2a;font-size:14px;cursor:pointer;margin-top:12px}.buyBtn{width:100%;padding:12px;border-radius:9px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;margin-top:10px;font-size:14px}.buyBtn:disabled{opacity:.5}.selLine{color:#888;font-size:13px;margin-top:12px}.selLine b{color:#fff}.filtersBox{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:12px;display:none}.filtersBox label{display:block;font-size:13px;color:#aaa;margin:10px 0 5px}.filtersBox input{width:100%;padding:10px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:13.5px}.count{color:#888;font-size:13px;margin-top:18px}
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px;line-height:1.5}.balRow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}.balRow a{color:#fff}.balRow b{font-size:16px}.balDebug{color:#888;font-size:11.5px;margin-top:2px}input[type=text]{width:100%;padding:12px;border-radius:9px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none;margin-top:14px}.baseBtn{width:100%;padding:13px 12px;border:1px solid #2a2a2a;border-radius:9px;background:#101010;color:#fff;font-size:14px;text-align:left;cursor:pointer;margin-top:12px;display:flex;justify-content:space-between;align-items:center}.baseBtn span{color:#888}.filterBtn{width:100%;padding:12px;border-radius:9px;background:#101010;color:#fff;border:1px solid #2a2a2a;font-size:14px;cursor:pointer;margin-top:12px}.buyBtn{width:100%;padding:12px;border-radius:9px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;margin-top:10px;font-size:14px}.buyBtn:disabled{opacity:.5}.selLine{color:#888;font-size:13px;margin-top:12px}.selLine b{color:#fff}.filtersBox{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:12px;display:none}.filtersBox label{display:block;font-size:13px;color:#aaa;margin:10px 0 5px}.filtersBox input{width:100%;padding:10px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:13.5px}.count{color:#888;font-size:13px;margin-top:18px}
 .tableWrap{overflow-x:auto;margin-top:10px;border:1px solid #232323;border-radius:10px}
 table{width:100%;border-collapse:collapse;min-width:980px;font-size:13px}
 th{text-align:left;padding:10px 8px;color:#aaa;font-weight:600;font-size:12px;border-bottom:1px solid #232323;white-space:nowrap}
@@ -14,12 +14,13 @@ tr:last-child td{border-bottom:none}
 .empty{text-align:center;color:#888;font-size:13.5px;padding:30px 10px}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;overflow-y:auto}.sheet{max-width:560px;margin:20px auto;background:#0d0d0d;border:1px solid #232323;border-radius:14px;padding:18px}.sheet h2{font-size:20px;text-align:center}.closeBtn{float:right;background:none;border:none;color:#aaa;font-size:20px;cursor:pointer}.baseRow{padding:13px 10px;border-bottom:1px solid #141414;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14.5px}.baseRow small{color:#888;font-size:12.5px}.baseRow.active{font-weight:700}.checkMark{color:#7ddb8a;font-weight:800}
 .infoBox{border:1px solid #232323;border-radius:10px;padding:14px;margin-top:12px;font-size:13.5px;line-height:1.6;display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e8e8e8;color:#000;padding:10px 16px;border-radius:20px;font-size:13.5px;font-weight:600;z-index:200;display:none}
 </style></head>
 <body>
 <div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Back</a><img src="logo.PNG"><a href="cart.html">Cart &gt;</a></div></div>
 <div class="wrap">
 <h1>Shop</h1><p class="sub">Pick a base, then shop listings.</p>
-<div class="balRow"><span>Balance: <b id="bal">0.00</b></span><a href="topup.html">Top Up &gt;</a></div>
+<div class="balRow"><span>Balance: <b>$<span id="bal">0.00</span></b><div class="balDebug" id="balDebug"></div></span><a href="topup.html">Top Up &gt;</a></div>
 <input type="text" id="search" placeholder="Search course, code, instructor..." oninput="render()">
 <button class="baseBtn" onclick="openBases()"><span id="baseLabel">US-TOP</span><span>v</span></button>
 <button class="filterBtn" onclick="toggleFilters()">Filters</button>
@@ -32,33 +33,62 @@ tr:last-child td{border-bottom:none}
 <div id="infoBox" class="infoBox"></div>
 </div>
 <div class="overlay" id="baseOverlay" onclick="if(event.target===this)closeBases()"><div class="sheet"><button class="closeBtn" onclick="closeBases()">X</button><h2>All Bases</h2><p style="text-align:center;color:#888;font-size:13px;margin-top:6px">Tap a base to view only its listings.</p><div id="baseList" style="margin-top:14px"></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
-const session=getSession();if(!session||!session.user)location.href='auth.html';const user=session.user;
+const session=getSession();if(!session||!session.user)location.href='auth.html';
+const user=String(session.user||'').trim(); const userKey=user.toLowerCase();
 let lastActive=Date.now();function touch(){lastActive=Date.now();}['click','touchstart','keydown','scroll'].forEach(ev=>{document.addEventListener(ev,touch,{passive:true})});setInterval(()=>{if(Date.now()-lastActive>10*60*1000){localStorage.removeItem('ozark_session');location.href='auth.html';}},30000);
 function getBases(){try{let b=JSON.parse(localStorage.getItem('ozark_bases')||'[]');let n=b.map(x=>typeof x==='string'?x:(x.name||''));if(!n.includes('US-TOP'))n=['US-TOP'].concat(n);return n.filter(Boolean);}catch(e){return ['US-TOP'];}}
 function getProducts(){try{return JSON.parse(localStorage.getItem('ozark_products')||'[]')}catch(e){return[]}}
-function getCart(){try{return JSON.parse(localStorage.getItem('ozark_cart')||'[]')}catch(e){return[]}}
+function readBalance(){
+  const keys=['ozark_bal_'+user,'ozark_bal_'+userKey,'ozark_balance_'+user,'ozark_balance_'+userKey,'ozark_bal','ozark_balance','ozark_user_balance','balance_'+user,'balance_'+userKey];
+  for(const k of keys){const v=parseFloat(localStorage.getItem(k)||''); if(!isNaN(v)&&v>0) return {val:v,key:k};}
+  try{const profs=JSON.parse(localStorage.getItem('ozark_profiles')||'{}'); const p=profs[user]||profs[userKey]||null; if(p&&!isNaN(parseFloat(p.balance))) return {val:parseFloat(p.balance),key:'ozark_profiles'};}catch(e){}
+  return {val:0,key:'none'};
+}
+function getCart(){let out=[]; try{out=out.concat(JSON.parse(localStorage.getItem('ozark_cart')||'[]'))}catch(e){} try{out=out.concat(JSON.parse(localStorage.getItem('ozark_cart_'+user)||'[]'))}catch(e){} try{out=out.concat(JSON.parse(localStorage.getItem('ozark_cart_'+userKey)||'[]'))}catch(e){} const seen=new Set(); const clean=[]; out.forEach(it=>{const k=(it.id||it.name)+'_'+(it.price||0); if(!seen.has(k)){seen.add(k);clean.push(it);}}); return clean;}
+function setCart(cart){localStorage.setItem('ozark_cart',JSON.stringify(cart)); localStorage.setItem('ozark_cart_'+user,JSON.stringify(cart)); localStorage.setItem('ozark_cart_'+userKey,JSON.stringify(cart));}
 let selectedBase=localStorage.getItem('ozark_selected_base')||'US-TOP';let selected=new Set();
+function showToast(msg){const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>{t.style.display='none'},1800);}
 function openBases(){const bases=getBases();const products=getProducts();document.getElementById('baseList').innerHTML=bases.map(name=>{const c=products.filter(p=>(p.base||'US-TOP')===name).reduce((a,p)=>a+Number(p.stock||0),0);const on=name===selectedBase;return '<div class="baseRow '+(on?'active':'')+'" onclick="pickBase(\''+name.replace(/'/g,"\\'")+'\')"><div><b>'+name+'</b><br><small>STOCK: '+c+'</small></div><span>'+(on?'<span class="checkMark">✓</span>':'')+'</span></div>';}).join('');document.getElementById('baseOverlay').style.display='block';}
 function closeBases(){document.getElementById('baseOverlay').style.display='none';}
 function pickBase(n){selectedBase=n;localStorage.setItem('ozark_selected_base',n);selected.clear();closeBases();render();}
 function toggleFilters(){const b=document.getElementById('filtersBox');b.style.display=b.style.display==='block'?'none':'block';}
 function clearFilters(){document.getElementById('fMax').value='';document.getElementById('search').value='';render();}
-function toggleSelect(id,checked){if(checked)selected.add(id);else selected.delete(id);render();}
-function quickAdd(id){const p=getProducts().find(x=>String(x.id)===String(id));if(!p)return;let cart=getCart();cart.push({id:p.id,name:p.name,code:p.code,desc:p.desc,base:p.base||'US-TOP',price:Number(p.price||0),qty:1});localStorage.setItem('ozark_cart',JSON.stringify(cart));alert('Added to cart: '+p.name);}
-function buySelected(){if(!selected.size)return;const products=getProducts();let cart=getCart();products.filter(p=>selected.has(String(p.id))).forEach(p=>{cart.push({id:p.id,name:p.name,code:p.code,desc:p.desc,base:p.base||'US-TOP',price:Number(p.price||0),qty:1});});localStorage.setItem('ozark_cart',JSON.stringify(cart));location.href='cart.html';}
+function toggleSelect(id,checked){if(checked)selected.add(String(id));else selected.delete(String(id));render();}
+function quickAdd(id){
+  const p=getProducts().find(x=>String(x.id)===String(id)); if(!p)return;
+  let cart=getCart();
+  const existing=cart.find(c=>String(c.id)===String(p.id));
+  if(existing){existing.qty=Number(existing.qty||1)+1;}
+  else{cart.push({id:p.id,name:p.name,code:p.code,desc:p.desc,base:p.base||'US-TOP',price:Number(p.price||0),qty:1});}
+  setCart(cart); showToast('Added to cart: '+p.name);
+}
+function buySelected(){
+  if(!selected.size)return;
+  const products=getProducts(); let cart=getCart();
+  products.filter(p=>selected.has(String(p.id))).forEach(p=>{
+    const existing=cart.find(c=>String(c.id)===String(p.id));
+    if(existing){existing.qty=Number(existing.qty||1)+1;}
+    else{cart.push({id:p.id,name:p.name,code:p.code,desc:p.desc,base:p.base||'US-TOP',price:Number(p.price||0),qty:1});}
+  });
+  setCart(cart); location.href='cart.html';
+}
 function showInfo(id){const p=getProducts().find(x=>String(x.id)===String(id));if(!p)return;const box=document.getElementById('infoBox');box.style.display='block';box.innerHTML='<b>'+p.name+' | '+(p.code||'')+'</b><br><small>'+(p.desc||'No description')+'<br>Base: '+(p.base||'US-TOP')+' | Stock: '+p.stock+' | Price: $'+Number(p.price||0).toFixed(2)+'</small><br><button class="buyBtn" style="margin-top:10px" onclick="quickAdd(\''+p.id+'\')">Add To Cart</button>';box.scrollIntoView({behavior:'smooth',block:'nearest'});}
 function render(){
-document.getElementById('bal').textContent=parseFloat(localStorage.getItem('ozark_bal_'+user)||'0').toFixed(2);
-document.getElementById('baseLabel').textContent=selectedBase;document.getElementById('showingBase').textContent=selectedBase;
-const q=(document.getElementById('search').value||'').toLowerCase();const fMax=parseFloat(document.getElementById('fMax').value||'');
-let list=getProducts().filter(p=>{if((p.base||'US-TOP')!==selectedBase)return false;if(Number(p.stock||0)<=0)return false;const hay=(p.name+' '+p.code+' '+p.desc+' '+(p.category||'')+' '+(p.instructor||'')).toLowerCase();if(q&&!hay.includes(q))return false;if(!isNaN(fMax)&&Number(p.price||0)>fMax)return false;return true;});
-document.getElementById('resultCount').textContent=list.length;
-let total=0;list.forEach(p=>{if(selected.has(String(p.id)))total+=Number(p.price||0);});
-document.getElementById('selText').textContent=selected.size+' selected';document.getElementById('selTotal').textContent='Total: $'+total.toFixed(2);
-const bb=document.getElementById('buyBtn');bb.textContent='Buy Selected ('+selected.size+')';bb.disabled=!selected.size;
-document.getElementById('empty').style.display=list.length?'none':'block';
-document.getElementById('list').innerHTML=list.map(p=>'<tr><td><input class="check" type="checkbox" '+(selected.has(String(p.id))?'checked':'')+' onchange="toggleSelect(\''+p.id+'\',this.checked)"></td><td><span class="courseName" onclick="showInfo(\''+p.id+'\')">'+(p.name||'')+'</span></td><td>'+(p.code||'')+'</td><td>'+(p.category||'-')+'</td><td><span class="pill">'+(p.level||'Course')+'</span></td><td>'+(p.duration||'-')+'</td><td>'+(p.lessons||'-')+'</td><td>'+(p.language||'-')+'</td><td>'+(p.instructor||'-')+'</td><td>'+(p.format||'-')+'</td><td>'+(p.rating||'-')+'</td><td>'+p.stock+'</td><td>$'+Number(p.price||0).toFixed(2)+'</td><td><button class="iconBtn" onclick="showInfo(\''+p.id+'\')">i</button> <button class="cartBtn" title="Add to cart" onclick="quickAdd(\''+p.id+'\')">🛒</button></td></tr>').join('');
-}render();
+  const b=readBalance();
+  document.getElementById('bal').textContent=b.val.toFixed(2);
+  document.getElementById('balDebug').textContent=b.key==='none'?'No balance found':('Found in: '+b.key);
+  document.getElementById('baseLabel').textContent=selectedBase;document.getElementById('showingBase').textContent=selectedBase;
+  const q=(document.getElementById('search').value||'').toLowerCase();const fMax=parseFloat(document.getElementById('fMax').value||'');
+  let list=getProducts().filter(p=>{if((p.base||'US-TOP')!==selectedBase)return false;if(Number(p.stock||0)<=0)return false;const hay=(p.name+' '+p.code+' '+p.desc+' '+(p.category||'')+' '+(p.instructor||'')).toLowerCase();if(q&&!hay.includes(q))return false;if(!isNaN(fMax)&&Number(p.price||0)>fMax)return false;return true;});
+  document.getElementById('resultCount').textContent=list.length;
+  let total=0;list.forEach(p=>{if(selected.has(String(p.id)))total+=Number(p.price||0);});
+  document.getElementById('selText').textContent=selected.size+' selected';document.getElementById('selTotal').textContent='Total: $'+total.toFixed(2);
+  const bb=document.getElementById('buyBtn');bb.textContent='Buy Selected ('+selected.size+')';bb.disabled=!selected.size;
+  document.getElementById('empty').style.display=list.length?'none':'block';
+  document.getElementById('list').innerHTML=list.map(p=>'<tr><td><input class="check" type="checkbox" '+(selected.has(String(p.id))?'checked':'')+' onchange="toggleSelect(\''+p.id+'\',this.checked)"></td><td><span class="courseName" onclick="showInfo(\''+p.id+'\')">'+(p.name||'')+'</span></td><td>'+(p.code||'')+'</td><td>'+(p.category||'-')+'</td><td><span class="pill">'+(p.level||'Course')+'</span></td><td>'+(p.duration||'-')+'</td><td>'+(p.lessons||'-')+'</td><td>'+(p.language||'-')+'</td><td>'+(p.instructor||'-')+'</td><td>'+(p.format||'-')+'</td><td>'+(p.rating||'-')+'</td><td>'+p.stock+'</td><td>$'+Number(p.price||0).toFixed(2)+'</td><td><button class="iconBtn" onclick="showInfo(\''+p.id+'\')">i</button> <button class="cartBtn" title="Add to cart" onclick="quickAdd(\''+p.id+'\')">🛒</button></td></tr>').join('');
+}
+render();
 </script></body></html>
