@@ -3,7 +3,7 @@
 <style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a}.topbarInner{max-width:680px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:680px;margin:0 auto;padding:0 18px 60px}h1{font-size:28px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px}.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.tab{padding:9px 13px;border-radius:20px;border:1px solid #2a2a2a;background:#101010;color:#fff;cursor:pointer;font-size:13px}.tab.active{background:#e8e8e8;color:#000;font-weight:700}.card{border:1px solid #232323;border-radius:12px;padding:14px;margin-top:14px}label{display:block;font-size:12.5px;color:#aaa;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none}textarea{min-height:70px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.btn{width:100%;padding:12px;border-radius:9px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;margin-top:14px;font-size:14px}.btn2{width:100%;padding:11px;border-radius:9px;background:#101010;color:#fff;border:1px solid #2a2a2a;cursor:pointer;margin-top:10px}.smallBtn{padding:7px 10px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;cursor:pointer;font-size:12.5px}.delBtn{padding:7px 10px;border-radius:8px;border:1px solid #5a1a1a;background:#1a0a0a;color:#ff8a8a;cursor:pointer;font-size:12.5px}.item{border:1px solid #1c1c1c;border-radius:10px;padding:12px;margin-top:10px}.item b{font-size:14.5px}.item small{color:#888;font-size:12.5px;display:block;margin-top:3px;line-height:1.6}.pill{border:1px solid #2a2a2a;border-radius:20px;padding:2px 8px;font-size:11.5px;color:#ccc}.flex{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.hidden{display:none}.loginCard{max-width:420px;margin:60px auto;border:1px solid #232323;border-radius:14px;padding:20px}.loginCard h2{text-align:center}.err{color:#ff8a8a;font-size:13px;margin-top:10px;text-align:center;display:none}
 </style></head>
 <body>
-<div id="loginWrap"><div class="loginCard"><h2>Admin Login</h2><p style="text-align:center;color:#888;font-size:13px;margin-top:6px">Ozark Admin</p><label>Email</label><input id="loginEmail" type="text" placeholder="Admin email"><label>Password</label><input id="loginPass" type="password" placeholder="Admin password"><button class="btn" onclick="doLogin()">Log In</button><div class="err" id="loginErr">Wrong email or password</div></div></div>
+<div id="loginWrap"><div class="loginCard"><h2>Admin Login</h2><p style="text-align:center;color:#888;font-size:13px;margin-top:6px">Ozark Admin</p><label>Password</label><input id="loginPass" type="password" placeholder="Admin password"><button class="btn" onclick="doLogin()">Log In</button><div class="err" id="loginErr">Wrong password</div></div></div>
 
 <div id="adminWrap" class="hidden">
 <div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Site</a><img src="logo.PNG"><a href="#" onclick="doLogout()">Log Out</a></div></div>
@@ -102,10 +102,10 @@
 </div>
 
 <script>
-const ADMIN_EMAIL='Saintivo.Support@gmail.com'; const ADMIN_PASS='48SAINTS';
+const ADMIN_PASS='48SAINTS';
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_admin')||'null')}catch(e){return null}}
 if(getSession()){document.getElementById('loginWrap').classList.add('hidden'); document.getElementById('adminWrap').classList.remove('hidden');}
-function doLogin(){const e=document.getElementById('loginEmail').value.trim(); const p=document.getElementById('loginPass').value; if(e===ADMIN_EMAIL && p===ADMIN_PASS){localStorage.setItem('ozark_admin',JSON.stringify({email:e})); document.getElementById('loginWrap').classList.add('hidden'); document.getElementById('adminWrap').classList.remove('hidden'); renderAll();} else {document.getElementById('loginErr').style.display='block';}}
+function doLogin(){const p=document.getElementById('loginPass').value; if(p===ADMIN_PASS){localStorage.setItem('ozark_admin',JSON.stringify({ok:1})); document.getElementById('loginWrap').classList.add('hidden'); document.getElementById('adminWrap').classList.remove('hidden'); renderAll();} else {document.getElementById('loginErr').style.display='block';}}
 function doLogout(){localStorage.removeItem('ozark_admin'); location.reload();}
 function showTab(name){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name)); ['bases','products','topups','orders','announce','tickets'].forEach(n=>{document.getElementById('tab-'+n).classList.toggle('hidden',n!==name);}); renderAll();}
 function getBases(){try{let b=JSON.parse(localStorage.getItem('ozark_bases')||'[]'); return b.map(x=>typeof x==='string'?{name:x,price:0,stock:0,refund:'Refundable',desc:''}:x);}catch(e){return[]}}
@@ -113,8 +113,6 @@ function setBases(b){localStorage.setItem('ozark_bases',JSON.stringify(b));}
 function getProducts(){try{return JSON.parse(localStorage.getItem('ozark_products')||'[]')}catch(e){return[]}}
 function setProducts(p){localStorage.setItem('ozark_products',JSON.stringify(p));}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-
-// --- BASES: NOW WITH PRICE + STOCK + REFUNDABLE ---
 function addBase(){
   const name=document.getElementById('baseName').value.trim();
   const price=parseFloat(document.getElementById('basePrice').value||'0');
@@ -132,7 +130,6 @@ function addBase(){
 function deleteBase(name){
   if(!confirm('Delete base '+name+'? Products in it will stay but lose their base.')) return;
   let bases=getBases().filter(b=>b.name!==name); setBases(bases);
-  // keep products, just clear their base so they don't vanish
   let prods=getProducts().map(p=>{ if(p.base===name) p.base='US-TOP'; return p; }); setProducts(prods);
   renderAll();
 }
@@ -152,14 +149,11 @@ function renderBases(){
     const totalStock=prods.filter(p=>(p.base||'US-TOP')===b.name).reduce((a,p)=>a+Number(p.stock||0),0);
     return '<div class="item"><b>'+esc(b.name)+'</b> <span class="pill">'+esc(b.refund||'Refundable')+'</span><small>Base Price: $'+Number(b.price||0).toFixed(2)+' | Base Stock: '+(b.stock||0)+' | Listings in base: '+count+' | Listing stock total: '+totalStock+'<br>'+esc(b.desc||'')+'</small><div class="flex"><button class="smallBtn" onclick="editBase(\''+esc(b.name).replace(/'/g,"\\'")+'\')">Edit Price / Stock</button><button class="delBtn" onclick="deleteBase(\''+esc(b.name).replace(/'/g,"\\'")+'\')">Delete Base</button></div></div>';
   }).join('');
-  // product base dropdown
   const sel=document.getElementById('pBase');
   const cur=sel.value;
   sel.innerHTML=bases.map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+' - $'+Number(b.price||0).toFixed(2)+'</option>').join('') || '<option value="US-TOP">US-TOP</option>';
   if(cur) sel.value=cur;
 }
-
-// --- PRODUCTS ---
 function clearProductForm(){
   document.getElementById('editId').value=''; document.getElementById('prodTitle').textContent='Add Product';
   ['pName','pCode','pPrice','pStock','pCategory','pLevel','pDuration','pLessons','pLanguage','pInstructor','pFormat','pRating','pDesc','pCourseTitle','pAccessLink','pLoginCode','pModules','pInstructions','pDelivery'].forEach(id=>{document.getElementById(id).value='';});
@@ -191,7 +185,6 @@ function saveProduct(){
     deliveryContent:document.getElementById('pDelivery').value.trim()
   };
   if(!prod.name){alert('Enter course name'); return;}
-  // if product price is blank, use base price
   if(!prod.price){ const b=getBases().find(x=>x.name===prod.base); if(b) prod.price=Number(b.price||0); }
   let prods=getProducts();
   const idx=prods.findIndex(p=>String(p.id)===String(id));
@@ -219,14 +212,11 @@ function renderProducts(){
   const prods=getProducts();
   document.getElementById('prodList').innerHTML=prods.length?prods.map(p=>'<div class="item"><b>'+esc(p.name)+'</b> <span class="pill">'+esc(p.base||'US-TOP')+'</span><small>Code: '+esc(p.code||'-')+' | Price: $'+Number(p.price||0).toFixed(2)+' | Stock: '+p.stock+' | Category: '+esc(p.category||'-')+'<br>Private saved? '+(p.accessLink||p.loginCode||p.modules||p.instructions||p.deliveryContent?'YES - will show after purchase':'NO - add private content')+'</small><div class="flex"><button class="smallBtn" onclick="editProduct(\''+p.id+'\')">Edit</button><button class="delBtn" onclick="deleteProduct(\''+p.id+'\')">Delete</button></div></div>').join(''):'<p style="color:#888;font-size:13px">No products yet.</p>';
 }
-
-// --- TOPUPS / ORDERS / ANNOUNCE / TICKETS (simple, same keys as site) ---
 function getTopups(){try{return JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){return[]}}
 function approveTopup(idx){
   let ups=getTopups(); const t=ups[idx]; if(!t) return;
   t.status='Complete';
   localStorage.setItem('ozark_topups',JSON.stringify(ups));
-  // credit balance - save to all keys so shop/cart/dashboard agree
   const u=String(t.user||'').trim(); const uk=u.toLowerCase(); const amt=parseFloat(t.amount||0);
   ['ozark_bal_'+u,'ozark_bal_'+uk,'ozark_balance_'+u,'ozark_balance_'+uk,'ozark_bal','ozark_balance'].forEach(k=>{const cur=parseFloat(localStorage.getItem(k)||'0')||0; localStorage.setItem(k,cur+amt);});
   try{const profs=JSON.parse(localStorage.getItem('ozark_profiles')||'{}'); if(profs[u]) profs[u].balance=(parseFloat(profs[u].balance||0)+amt); if(profs[uk]) profs[uk].balance=(parseFloat(profs[uk].balance||0)+amt); localStorage.setItem('ozark_profiles',JSON.stringify(profs));}catch(e){}
