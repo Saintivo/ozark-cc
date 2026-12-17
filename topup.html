@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Top Up</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 36px}h2{font-size:21px;margin:18px 0 4px}.sub{color:#888;font-size:13px;line-height:1.5}.card{border:1px solid #232323;border-radius:12px;padding:14px;margin-top:14px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tab{padding:12px;border:1px solid #2a2a2a;border-radius:8px;background:#101010;color:#e8e8e8;font-weight:600;font-size:13.5px;cursor:pointer;text-align:center}.tab.active{background:#e8e8e8;color:#000;border-color:#e8e8e8}.info{font-size:13.5px;color:#aaa;line-height:1.6;margin-top:12px}.info b{color:#fff}.info .addr{background:#0f0f0f;border:1px solid #222;border-radius:7px;padding:10px;margin-top:8px;word-break:break-all;color:#fff}label{display:block;font-size:12.5px;color:#aaa;margin:16px 0 6px;font-weight:600}input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none}.amtRow{display:flex;gap:8px;align-items:center}.amtRow button{width:44px;height:46px;border:1px solid #2a2a2a;border-radius:8px;background:#101010;color:#fff;font-size:20px;cursor:pointer;flex-shrink:0}.btn{width:100%;padding:13px;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}.btn.dark{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}.ghostbtn{display:block;text-align:center;padding:12px;border:1px solid #2a2a2a;border-radius:8px;color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;margin-top:10px}.noteBox{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:10px;padding:12px;margin-top:12px;text-align:center}.noteBox small{color:#888;font-size:12px}.noteBox b{font-size:22px;letter-spacing:2px}.msg{margin-top:12px;font-size:13.5px;text-align:center;min-height:18px}.msg.ok{color:#7ddb8a}.msg.error{color:#ff7a7a}.hist{padding:12px 0;border-bottom:1px solid #141414;font-size:13.5px;line-height:1.5}.hist small{color:#888}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11.5px;font-weight:700;margin-top:5px}.pill.awaiting{background:#2a2210;color:#ffcc66}.pill.processing{background:#2a2210;color:#ffcc66}.pill.complete{background:#122a18;color:#7ddb8a}.pill.denied{background:#2a1212;color:#ff9999}.payBtn{flex:1;padding:13px 0;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:800;font-size:15px;cursor:pointer;text-align:center}.balLine{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:13.5px}.balLine span{color:#888}.balLine b{font-size:16px}</style></head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 36px}h2{font-size:21px;margin:18px 0 4px}.sub{color:#888;font-size:13px;line-height:1.5}.card{border:1px solid #232323;border-radius:12px;padding:14px;margin-top:14px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tab{padding:12px;border:1px solid #2a2a2a;border-radius:8px;background:#101010;color:#e8e8e8;font-weight:600;font-size:13.5px;cursor:pointer;text-align:center}.tab.active{background:#e8e8e8;color:#000;border-color:#e8e8e8}.info{font-size:13.5px;color:#aaa;line-height:1.6;margin-top:12px}.info b{color:#fff}.addr{background:#0f0f0f;border:1px solid #222;border-radius:7px;padding:10px;margin-top:8px;word-break:break-all;color:#fff;font-size:13px}.addrRow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #1a1a1a}.addrRow:last-child{border-bottom:none}.addrRow small{color:#888;display:block;font-size:11.5px}.copy{padding:6px 10px;border:1px solid #2a2a2a;border-radius:6px;background:#1a1a1a;color:#fff;font-size:12px;cursor:pointer;flex-shrink:0}label{display:block;font-size:12.5px;color:#aaa;margin:16px 0 6px;font-weight:600}input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none}.amtRow{display:flex;gap:8px;align-items:center}.amtRow button{width:44px;height:46px;border:1px solid #2a2a2a;border-radius:8px;background:#101010;color:#fff;font-size:20px;cursor:pointer;flex-shrink:0}.btn{width:100%;padding:13px;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}.btn.dark{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}.ghostbtn{display:block;text-align:center;padding:12px;border:1px solid #2a2a2a;border-radius:8px;color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;margin-top:10px}.noteBox{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:10px;padding:12px;margin-top:12px;text-align:center}.noteBox small{color:#888;font-size:12px}.noteBox b{font-size:22px;letter-spacing:2px}.msg{margin-top:12px;font-size:13.5px;text-align:center;min-height:18px}.msg.ok{color:#7ddb8a}.msg.error{color:#ff7a7a}.hist{padding:12px 0;border-bottom:1px solid #141414;font-size:13.5px;line-height:1.5}.hist small{color:#888}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11.5px;font-weight:700;margin-top:5px}.pill.awaiting{background:#2a2210;color:#ffcc66}.pill.processing{background:#2a2210;color:#ffcc66}.pill.complete{background:#122a18;color:#7ddb8a}.pill.denied{background:#2a1212;color:#ff9999}.payBtn{flex:1;padding:14px 0;border:none;border-radius:8px;background:#e8e8e8;color:#000;font-weight:800;font-size:15px;cursor:pointer;text-align:center}.balLine{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:13.5px}.balLine span{color:#888}.balLine b{font-size:16px}.note{font-size:12.5px;color:#888;margin-top:8px;line-height:1.5}</style></head>
 <body>
 <div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Back</a><img src="logo.PNG"><a href="shop.html">Shop &gt;</a></div></div>
 <div class="wrap">
@@ -8,23 +8,27 @@
 <div class="balLine"><span>Current balance</span><b id="bal">0.00</b></div>
 
 <div class="card">
-<div style="display:flex;gap:8px"><button class="payBtn" onclick="payLink(10)">&#36;10</button><button class="payBtn" onclick="payLink(25)">&#36;25</button><button class="payBtn" onclick="payLink(50)">&#36;50</button><button class="payBtn" onclick="payLink(100)">&#36;100</button></div>
-<p class="note" style="text-align:center;margin-top:10px">Instant - Card - tap an amount</p>
-</div>
-
-<div class="card">
 <div class="tabs">
 <button class="tab" id="tab-CRYPTO" onclick="pickMethod('CRYPTO')">Crypto</button>
 <button class="tab active" id="tab-CASH" onclick="pickMethod('CASH')">C&#97;sh A&#112;p</button>
-<button class="tab" id="tab-【entity-CHIME¦canonical_name=Chime】" onclick="pickMethod('【entity-CHIME¦canonical_name=Chime】')">Ch&#105;me</button>
+<button class="tab" id="tab-CHIME" onclick="pickMethod('CHIME')">Ch&#105;me</button>
 <button class="tab" id="tab-CARD" onclick="pickMethod('CARD')">Card</button>
 </div>
+
+<!-- THIS BOX SWITCHES EVERY TIME YOU TAP A TAB -->
 <div id="methodInfo" class="info"></div>
 
+<!-- CARD BUTTONS - ONLY SHOW WHEN CARD IS SELECTED -->
+<div id="cardButtons" style="display:none;margin-top:12px">
+<div style="display:flex;gap:8px"><button class="payBtn" onclick="payLink(10)">&#36;10</button><button class="payBtn" onclick="payLink(25)">&#36;25</button><button class="payBtn" onclick="payLink(50)">&#36;50</button><button class="payBtn" onclick="payLink(100)">&#36;100</button></div>
+<p class="note" style="text-align:center">Instant - Card - tap an amount</p>
+</div>
+
+<!-- AMOUNT + CREATE - HIDDEN FOR CARD -->
+<div id="manualFlow">
 <label>Amount (USD)</label>
 <div class="amtRow"><button onclick="chgAmt(-5)">-</button><input id="amount" type="number" value="15" style="text-align:center"><button onclick="chgAmt(5)">+</button></div>
 <p class="note">Min 15, max 10000</p>
-
 <button class="btn" id="createBtn" onclick="createRequest()">Create Deposit Request</button>
 <div id="msg" class="msg"></div>
 
@@ -32,7 +36,6 @@
 <div class="noteBox"><small>YOUR NOTE - COPY THIS EXACTLY INTO YOUR PAYMENT</small><br><b id="showNote">-</b><br><small id="showPayInfo"></small></div>
 <p class="note" style="text-align:center">1. Send payment with that Note in it.<br>2. Tap below when sent.</p>
 <button class="btn dark" onclick="showConfirm()">I Have Sent My Payment</button>
-
 <div id="confirmBox" style="display:none">
 <label>Your handle / tag you sent from</label><input id="senderHandle" placeholder="ex: $yourtag">
 <label>Exact Note you entered in the transaction</label><input id="confirmNote" placeholder="ex: OZARK-ABC123">
@@ -40,10 +43,11 @@
 </div>
 </div>
 </div>
+</div>
 
-<div style="position:sticky;bottom:0;background:#080808;padding:12px 0;border-top:1px solid #1a1a1a;margin-top:14px" id="bottomBar" >
+<div style="position:sticky;bottom:0;background:#080808;padding:12px 0;border-top:1px solid #1a1a1a;margin-top:14px" id="bottomBar">
 <button class="btn" id="submitBtn" onclick="submitRequest()" style="margin-top:0">Submit Request</button>
-<p class="note" style="text-align:center">Only tap Submit Request AFTER you sent payment with the Note.</p>
+<p class="note" style="text-align:center">Only tap Submit Request AFTER you sent payment with the Note. Card payments do not use this button.</p>
 </div>
 
 <h2 style="font-size:16px;margin-top:22px">Your Pending Requests</h2>
@@ -62,39 +66,60 @@ touch();
 function getTopups(){try{return JSON.parse(localStorage.getItem('ozark_topups')||'[]')}catch(e){return[]}}
 function saveTopups(a){localStorage.setItem('ozark_topups',JSON.stringify(a));}
 let method='CASH'; let currentDraft=null;
+
+// PUT YOUR REAL STRIPE PAYMENT LINKS HERE - replace the part after buy.stripe.com/
 function payLink(amt){
-  var base="https://buy."+"str"+"ipe.com/";
-  var map={};map[10]="7sY6oH3r34pK2w06rB8so00";map[25]="14AeVd5zbf4o3A42bl8so01";map[50]="8x2bJ12mZ8G0c6A6rB8so02";map[100]="7sYcN54v7bSc8UoaHR8so03";
-  window.location.href=base+map[amt];
+  var map={};
+  map[10]="7sY6oH3r34pK2w06rB8so00";
+  map[25]="14AeVd5zbf4o3A42bl8so01";
+  map[50]="8x2bJ12mZ8G0c6A6rB8so02";
+  map[100]="7sYcN54v7bSc8UoaHR8so03";
+  window.location.href="https://buy.stripe.com/"+map[amt];
 }
 function chgAmt(d){let el=document.getElementById('amount');el.value=Math.max(15,Math.min(10000,(parseFloat(el.value||'15')+d)));}
-function pickMethod(m){
-  method=m;
-  ['CRYPTO','CASH','CHIME','CARD'].forEach(x=>{document.getElementById('tab-'+x).classList.toggle('active',x===m);});
-  renderInfo();
-  document.getElementById('step2').style.display='none';document.getElementById('confirmBox').style.display='none';currentDraft=null;
+function copyText(txt,btn){navigator.clipboard.writeText(txt).then(()=>{if(btn){btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200);}});}
+
+function paymentAddrHTML(){
+  if(method==='CASH') return '<div class="addr">C&#97;sh A&#112;p: $saintlockedcon or $tanagtb</div>';
+  if(method==='CHIME') return '<div class="addr">Ch&#105;me: $Saintlockbase</div>';
+  if(method==='CRYPTO') return '<div class="addr">'
+    +'<div class="addrRow"><div><small>SOL</small><span>2tk82QkRPHYTG1WmPyJQcEYmGNEazVKrUiiHPJ3jCtFH</span></div><button class="copy" onclick="copyText(\'2tk82QkRPHYTG1WmPyJQcEYmGNEazVKrUiiHPJ3jCtFH\',this)">Copy</button></div>'
+    +'<div class="addrRow"><div><small>BTC</small><span>3QCnokVAVef596eFDitZyVHzcPcu6PggTF</span></div><button class="copy" onclick="copyText(\'3QCnokVAVef596eFDitZyVHzcPcu6PggTF\',this)">Copy</button></div>'
+    +'<div class="addrRow"><div><small>ETH</small><span>0xb17D7Cdd7e1cbd379ad2dc3E8518A626Faea93FD</span></div><button class="copy" onclick="copyText(\'0xb17D7Cdd7e1cbd379ad2dc3E8518A626Faea93FD\',this)">Copy</button></div>'
+    +'</div>';
+  if(method==='CARD') return '<div class="addr">Card - Tap a &#36; amount below for instant checkout.</div>';
+  return '';
 }
-function paymentInfoText(){
-  if(method==='CASH') return 'Send payment to C&#97;sh A&#112;p tag $saintlockedcon or $tanagtb and include the note from your Request when you create a deposit request.';
-  if(method==='CHIME') return 'Send payment to Ch&#105;me tag $Saintlockbase and include the note from your Request when you create a deposit request.';
-  if(method==='CRYPTO') return 'Send Crypto to the wallet shown after you create your request. Include the Note if your wallet lets you add one.';
-  if(method==='CARD') return 'Use the instant Card buttons at the top for Card payments. No Note needed for Card.';
-}
-function paymentAddr(){
-  if(method==='CASH') return 'C&#97;sh A&#112;p: $saintlockedcon or $tanagtb';
-  if(method==='CHIME') return 'Ch&#105;me: $Saintlockbase';
-  if(method==='CRYPTO') return 'SOL: 2tk82QkRPHYTG1WmPyJQcEYmGNEazVKrUiiHPJ3jCtFH<br>BTC: 3QCnokVAVef596eFDitZyVHzcPcu6PggTF<br>ETH: 0xb17D7Cdd7e1cbd379ad2dc3E8518A626Faea93FD';
-  return 'Card - use buttons above';
-}
+
 function renderInfo(){
   const box=document.getElementById('methodInfo');
-  if(method==='CASH'||method==='CHIME'){
-    box.innerHTML='Send payment [Selected Payment Methods Information] and include the note from your Request when you create a deposit request.<div class="addr">'+paymentAddr()+'</div>';
-  } else {
-    box.innerHTML=paymentInfoText()+'<div class="addr">'+paymentAddr()+'</div>';
+  if(method==='CASH'){
+    box.innerHTML='Send payment to C&#97;sh A&#112;p tag $saintlockedcon or $tanagtb and include the note from your Request when you create a deposit request.'+paymentAddrHTML();
+  } else if(method==='CHIME'){
+    box.innerHTML='Send payment to Ch&#105;me tag $Saintlockbase and include the note from your Request when you create a deposit request.'+paymentAddrHTML();
+  } else if(method==='CRYPTO'){
+    box.innerHTML='Send Crypto to one of the wallets below and include the note from your Request when you create a deposit request.'+paymentAddrHTML();
+  } else if(method==='CARD'){
+    box.innerHTML='Tap a Card amount below for instant Top Up. No Note needed for Card.'+paymentAddrHTML();
   }
+  // Show / hide the right sections
+  document.getElementById('cardButtons').style.display=(method==='CARD'?'block':'none');
+  document.getElementById('manualFlow').style.display=(method==='CARD'?'none':'block');
+  document.getElementById('bottomBar').style.display=(method==='CARD'?'none':'block');
 }
-renderInfo();
+
+function pickMethod(m){
+  method=m;
+  ['CRYPTO','CASH','CHIME','CARD'].forEach(function(x){
+    var el=document.getElementById('tab-'+x);
+    if(el) el.classList.toggle('active',x===m);
+  });
+  document.getElementById('step2').style.display='none';
+  document.getElementById('confirmBox').style.display='none';
+  currentDraft=null;
+  renderInfo();
+  refresh();
+}
 function makeNote(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='OZARK-';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
 function createRequest(){
   const amount=parseFloat(document.getElementById('amount').value);
@@ -103,7 +128,7 @@ function createRequest(){
   const note=makeNote();
   currentDraft={id:Date.now(),user:user,amount:amount,method:method,note:note,date:new Date().toLocaleString(),status:'awaiting_payment',senderHandle:'',confirmNote:''};
   document.getElementById('showNote').textContent=note;
-  document.getElementById('showPayInfo').innerHTML=paymentAddr();
+  document.getElementById('showPayInfo').innerHTML=(method==='CASH'?'C&#97;sh A&#112;p: $saintlockedcon or $tanagtb':method==='CHIME'?'Ch&#105;me: $Saintlockbase':method==='CRYPTO'?'Crypto - use wallet above':'');
   document.getElementById('step2').style.display='block';
   document.getElementById('confirmBox').style.display='none';
   document.getElementById('confirmNote').value=note;
@@ -143,5 +168,7 @@ function refresh(){
   }).join('');
   h.innerHTML=html;
 }
+// START ON CASH APP, BUT RENDER CORRECTLY
+pickMethod('CASH');
 refresh();
 </script></body></html>
