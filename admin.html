@@ -42,7 +42,7 @@
 function getBases(){try{let b=JSON.parse(localStorage.getItem('ozark_bases')||'[]');let names=b.map(x=>typeof x==='string'?x:(x.name||''));if(!names.includes('US-TOP'))names=['US-TOP'].concat(names);return names.filter(Boolean);}catch(e){return ['US-TOP'];}}
 function getProducts(){try{return JSON.parse(localStorage.getItem('ozark_products')||'[]')}catch(e){return[]}}
 function saveProducts(p){localStorage.setItem('ozark_products',JSON.stringify(p));}
-function login(){const v=document.getElementById('adminPass').value;if(v==='OzarkAdmin2026!'){localStorage.setItem('ozark_admin','1');showAdmin();}else{alert('Wrong password');}}
+function login(){const v=document.getElementById('adminPass').value;if(v==='48SAINTS'){localStorage.setItem('ozark_admin','1');showAdmin();}else{alert('Wrong password');}}
 function logout(){localStorage.removeItem('ozark_admin');location.reload();}
 function showAdmin(){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';render();}
 function addBase(){const n=document.getElementById('newBase').value.trim().toUpperCase();if(!n)return;let b=getBases();if(!b.includes(n))b.push(n);localStorage.setItem('ozark_bases',JSON.stringify(b));document.getElementById('newBase').value='';render();}
