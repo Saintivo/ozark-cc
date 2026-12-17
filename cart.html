@@ -1,32 +1,160 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cart - Ozark</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px}.card{border:1px solid #232323;border-radius:10px;padding:13px;margin-top:12px;font-size:13.5px;line-height:1.6}.card b{font-size:14.5px}.card small{color:#888}.btn{width:100%;padding:13px;border-radius:9px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;margin-top:14px;font-size:14px}.btnDark{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}.qtyBtn{padding:6px 11px;border-radius:7px;border:1px solid #2a2a2a;background:#1a1a1a;color:#fff;cursor:pointer;margin:0 4px}.total{font-size:16px;font-weight:700;margin-top:16px;display:flex;justify-content:space-between}
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a}.topbarInner{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px}.balCard{border:1px solid #232323;border-radius:12px;padding:14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}.balCard b{font-size:22px}.balCard a{color:#fff;font-size:13px}.row{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.row b{font-size:14.5px}.row small{color:#888;font-size:12.5px;display:block;margin-top:3px;line-height:1.5}.row .price{font-weight:700;white-space:nowrap}.qtyBtn{width:28px;height:28px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;cursor:pointer}.remove{border:none;background:none;color:#ff6b6b;cursor:pointer;font-size:12.5px;margin-top:6px}.totalRow{display:flex;justify-content:space-between;margin-top:16px;font-size:15px}.totalRow b{font-size:18px}.buyBtn{width:100%;padding:13px;border-radius:9px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;margin-top:14px;font-size:14px}.buyBtn:disabled{opacity:.5}.clearBtn{width:100%;padding:12px;border-radius:9px;background:#101010;color:#fff;border:1px solid #2a2a2a;cursor:pointer;margin-top:10px}.empty{text-align:center;color:#888;padding:40px 10px;font-size:14px;line-height:1.6}.warn{border:1px solid #5a3a00;background:#1a1200;border-radius:10px;padding:12px;margin-top:14px;font-size:13px;line-height:1.6;display:none}.ok{border:1px solid #1f4d2a;background:#0a1a0f;border-radius:10px;padding:12px;margin-top:14px;font-size:13px;line-height:1.6;display:none}
 </style></head>
-<body><div class="topbar"><div class="topbarInner"><a href="shop.html">&lt; Back</a><img src="logo.PNG"><a href="index.html">Home</a></div></div>
-<div class="wrap"><h1>Cart</h1><p class="sub">Balance: <b id="bal">0.00</b></p><div id="list"></div><div class="total"><span>Total</span><span id="total">$0.00</span></div><button class="btn" onclick="checkout()">Checkout With Balance</button><button class="btn btnDark" onclick="clearCart()">Clear Cart</button><div id="msg" style="color:#888;font-size:13px;margin-top:12px;text-align:center"></div></div>
+<body>
+<div class="topbar"><div class="topbarInner"><a href="shop.html">&lt; Shop</a><img src="logo.PNG"><a href="index.html">Home &gt;</a></div></div>
+<div class="wrap">
+<h1>Cart</h1><p class="sub" id="who"></p>
+<div class="balCard"><div><div style="color:#888;font-size:12.5px">YOUR BALANCE</div><b>$<span id="bal">0.00</span></b><div id="balDebug" style="color:#888;font-size:11.5px;margin-top:4px"></div></div><a href="topup.html">Top Up &gt;</a></div>
+<div id="warn" class="warn"></div>
+<div id="ok" class="ok"></div>
+<div id="list"></div>
+<div id="empty" class="empty" style="display:none">Your cart is empty.<br><a href="shop.html" style="color:#fff">Go to Shop &gt;</a></div>
+<div id="totals" style="display:none"><div class="totalRow"><span>Subtotal</span><b>$<span id="sub">0.00</span></b></div><div class="totalRow"><span>Items</span><span id="count">0</span></div><div class="totalRow"><span>Balance after purchase</span><b>$<span id="after">0.00</span></b></div>
+<button class="buyBtn" id="buyBtn" onclick="buyNow()">Buy Now With Balance</button>
+<button class="clearBtn" onclick="clearCart()">Clear Cart</button></div>
+</div>
 <script>
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
-const session=getSession();if(!session||!session.user)location.href='auth.html';const user=session.user;
-function getCart(){try{return JSON.parse(localStorage.getItem('ozark_cart')||'[]')}catch(e){return[]}}
+const session=getSession();if(!session||!session.user){location.href='auth.html';}
+const rawUser=session.user;
+const user=String(rawUser||'').trim();
+const userKey=user.toLowerCase();
+document.getElementById('who').textContent='Signed in as @'+user;
+let lastActive=Date.now();function touch(){lastActive=Date.now();}['click','touchstart','keydown','scroll'].forEach(ev=>{document.addEventListener(ev,touch,{passive:true})});setInterval(()=>{if(Date.now()-lastActive>10*60*1000){localStorage.removeItem('ozark_session');location.href='auth.html';}},30000);
+
+// --- BALANCE FIX: check ALL old keys, pick the first one that isn't 0 ---
+function readBalance(){
+  const keys=[
+    'ozark_bal_'+user,
+    'ozark_bal_'+userKey,
+    'ozark_balance_'+user,
+    'ozark_balance_'+userKey,
+    'ozark_bal',
+    'ozark_balance',
+    'ozark_user_balance',
+    'balance_'+user,
+    'balance_'+userKey
+  ];
+  for(const k of keys){
+    const v=parseFloat(localStorage.getItem(k)||'');
+    if(!isNaN(v) && v>0) return {val:v,key:k};
+  }
+  // also check profiles object if topup saved there
+  try{
+    const profs=JSON.parse(localStorage.getItem('ozark_profiles')||'{}');
+    const p=profs[user]||profs[userKey]||null;
+    if(p && !isNaN(parseFloat(p.balance))) return {val:parseFloat(p.balance),key:'ozark_profiles'};
+  }catch(e){}
+  return {val:0,key:'none'};
+}
+function saveBalance(newVal){
+  // save to ALL keys so shop / dashboard / cart all agree from now on
+  localStorage.setItem('ozark_bal_'+user,newVal);
+  localStorage.setItem('ozark_bal_'+userKey,newVal);
+  localStorage.setItem('ozark_balance_'+user,newVal);
+  localStorage.setItem('ozark_balance_'+userKey,newVal);
+  localStorage.setItem('ozark_bal',newVal);
+  localStorage.setItem('ozark_balance',newVal);
+  try{
+    const profs=JSON.parse(localStorage.getItem('ozark_profiles')||'{}');
+    if(profs[user]) profs[user].balance=newVal;
+    if(profs[userKey]) profs[userKey].balance=newVal;
+    localStorage.setItem('ozark_profiles',JSON.stringify(profs));
+  }catch(e){}
+}
+
+// --- CART FIX: read global cart + per-user cart, merge them ---
+function getCart(){
+  let out=[];
+  try{out=out.concat(JSON.parse(localStorage.getItem('ozark_cart')||'[]'))}catch(e){}
+  try{out=out.concat(JSON.parse(localStorage.getItem('ozark_cart_'+user)||'[]'))}catch(e){}
+  try{out=out.concat(JSON.parse(localStorage.getItem('ozark_cart_'+userKey)||'[]'))}catch(e){}
+  // de-dupe by id+name if same item was saved twice
+  const seen=new Set(); const clean=[];
+  out.forEach(it=>{
+    const k=(it.id||it.name)+'_'+(it.price||0);
+    if(!seen.has(k)){seen.add(k);clean.push(it);}
+  });
+  return clean;
+}
+function setCart(cart){
+  localStorage.setItem('ozark_cart',JSON.stringify(cart));
+  localStorage.setItem('ozark_cart_'+user,JSON.stringify(cart));
+  localStorage.setItem('ozark_cart_'+userKey,JSON.stringify(cart));
+}
 function getProducts(){try{return JSON.parse(localStorage.getItem('ozark_products')||'[]')}catch(e){return[]}}
-function render(){document.getElementById('bal').textContent=parseFloat(localStorage.getItem('ozark_bal_'+user)||'0').toFixed(2);let cart=getCart();let total=cart.reduce((a,c)=>a+Number(c.price||0)*Number(c.qty||1),0);document.getElementById('total').textContent='$'+total.toFixed(2);document.getElementById('list').innerHTML=cart.length?cart.map((c,i)=>'<div class="card"><b>'+c.name+' | '+c.code+'</b><br><small>Base: '+c.base+' | $'+Number(c.price||0).toFixed(2)+'</small><br><button class="qtyBtn" onclick="changeQty('+i+',-1)">-</button> '+c.qty+' <button class="qtyBtn" onclick="changeQty('+i+',1)">+</button> <button class="qtyBtn" onclick="removeItem('+i+')">Remove</button></div>').join(''):'<p class="sub" style="margin-top:16px">Cart is empty.</p>';}
-function changeQty(i,d){let cart=getCart();cart[i].qty=Math.max(1,Number(cart[i].qty||1)+d);localStorage.setItem('ozark_cart',JSON.stringify(cart));render();}
-function removeItem(i){let cart=getCart();cart.splice(i,1);localStorage.setItem('ozark_cart',JSON.stringify(cart));render();}
-function clearCart(){localStorage.removeItem('ozark_cart');render();}
-function checkout(){
-let cart=getCart();if(!cart.length){alert('Cart is empty');return;}
-let total=cart.reduce((a,c)=>a+Number(c.price||0)*Number(c.qty||1),0);
-let balKey='ozark_bal_'+user;let bal=parseFloat(localStorage.getItem(balKey)||'0');
-if(bal<total){alert('Not enough balance. Top Up first.');location.href='topup.html';return;}
-localStorage.setItem(balKey,String(bal-total));
-let products=getProducts();
-// Build order - THIS is where private course content is attached, only after payment
-let order={id:'OZ-'+Date.now(),user:user,date:new Date().toLocaleString(),total:total,items:cart.map(c=>{let full=products.find(p=>String(p.id)===String(c.id))||{};return{name:c.name,code:c.code,price:c.price,base:c.base,qty:c.qty,courseTitle:full.courseTitle||c.name,content:full.deliveryContent||'';}})};
-let orders=JSON.parse(localStorage.getItem('ozark_orders')||'[]');orders.push(order);localStorage.setItem('ozark_orders',JSON.stringify(orders));
-// Decrease stock
-let all=getProducts();cart.forEach(c=>{let p=all.find(x=>String(x.id)===String(c.id));if(p)p.stock=Math.max(0,Number(p.stock||0)-Number(c.qty||1));});localStorage.setItem('ozark_products',JSON.stringify(all));
-localStorage.removeItem('ozark_cart');render();
-document.getElementById('msg').textContent='Order placed: '+order.id+'. Go to Orders > View Content to see your course.';
-setTimeout(()=>location.href='orders.html',1200);
-}render();
+function getOrders(){try{return JSON.parse(localStorage.getItem('ozark_orders')||'[]')}catch(e){return[]}}
+
+function render(){
+  const b=readBalance();
+  document.getElementById('bal').textContent=b.val.toFixed(2);
+  document.getElementById('balDebug').textContent=b.key==='none' ? 'No balance found - add Top Up' : 'Found in: '+b.key;
+  const cart=getCart();
+  const listEl=document.getElementById('list');
+  const emptyEl=document.getElementById('empty');
+  const totalsEl=document.getElementById('totals');
+  if(!cart.length){
+    listEl.innerHTML=''; emptyEl.style.display='block'; totalsEl.style.display='none';
+    document.getElementById('warn').style.display='none';
+    return;
+  }
+  emptyEl.style.display='none'; totalsEl.style.display='block';
+  let total=0;
+  listEl.innerHTML=cart.map((it,i)=>{
+    const qty=Number(it.qty||1); const price=Number(it.price||0); total+=price*qty;
+    return '<div class="row"><div><b>'+(it.name||'Course')+'</b><small>Code: '+(it.code||'-')+'<br>Base: '+(it.base||'US-TOP')+'<br>Qty: '+qty+'</small><button class="remove" onclick="removeItem('+i+')">Remove</button></div><div style="text-align:right"><div class="price">$'+(price*qty).toFixed(2)+'</div><div style="margin-top:8px"><button class="qtyBtn" onclick="changeQty('+i+',-1)">-</button> <span style="font-size:13px">'+qty+'</span> <button class="qtyBtn" onclick="changeQty('+i+',1)">+</button></div></div></div>';
+  }).join('');
+  document.getElementById('sub').textContent=total.toFixed(2);
+  document.getElementById('count').textContent=cart.reduce((a,c)=>a+Number(c.qty||1),0);
+  document.getElementById('after').textContent=Math.max(0,b.val-total).toFixed(2);
+  const buyBtn=document.getElementById('buyBtn');
+  buyBtn.disabled=false; buyBtn.textContent='Buy Now With Balance ($'+total.toFixed(2)+')';
+  const warn=document.getElementById('warn');
+  if(b.val < total){
+    warn.style.display='block';
+    warn.innerHTML='Not enough balance. You need $'+total.toFixed(2)+' but you have $'+b.val.toFixed(2)+'. <a href="topup.html" style="color:#fff">Top Up &gt;</a>';
+  } else warn.style.display='none';
+}
+function changeQty(i,delta){
+  let cart=getCart(); if(!cart[i])return; cart[i].qty=Math.max(1,Number(cart[i].qty||1)+delta); setCart(cart); render();
+}
+function removeItem(i){let cart=getCart(); cart.splice(i,1); setCart(cart); render();}
+function clearCart(){if(!confirm('Clear cart?'))return; setCart([]); render();}
+function buyNow(){
+  const cart=getCart(); if(!cart.length) return;
+  const b=readBalance();
+  let total=0; cart.forEach(it=>{total+=Number(it.price||0)*Number(it.qty||1)});
+  if(b.val < total){ alert('Not enough balance. You have $'+b.val.toFixed(2)+', need $'+total.toFixed(2)); return; }
+  const newBal=b.val-total;
+  saveBalance(newBal);
+  // create order so Orders page + View Content works
+  const orders=getOrders();
+  const orderId='OZ-'+Date.now().toString().slice(-6);
+  const products=getProducts();
+  orders.unshift({
+    id:orderId, user:user, total:total, status:'Completed', date:new Date().toISOString(),
+    items:cart.map(it=>{
+      const full=products.find(p=>String(p.id)===String(it.id));
+      return {id:it.id, name:it.name, code:it.code, base:it.base, price:Number(it.price||0), qty:Number(it.qty||1),
+      // private delivery content - only shown after purchase
+      courseTitle: full?full.courseTitle:undefined, accessLink: full?full.accessLink:undefined, loginCode: full?full.loginCode:undefined, modules: full?full.modules:undefined, instructions: full?full.instructions:undefined, deliveryContent: full?full.deliveryContent:undefined }
+    })
+  });
+  localStorage.setItem('ozark_orders',JSON.stringify(orders));
+  // decrement stock
+  const updated=products.map(p=>{
+    const found=cart.find(c=>String(c.id)===String(p.id));
+    if(found) p.stock=Math.max(0,Number(p.stock||0)-Number(found.qty||1));
+    return p;
+  });
+  localStorage.setItem('ozark_products',JSON.stringify(updated));
+  setCart([]);
+  const ok=document.getElementById('ok');
+  ok.style.display='block'; ok.textContent='Purchase complete! Order '+orderId+' - $'+total.toFixed(2)+' paid from balance. New balance $'+newBal.toFixed(2)+'. Go to Orders to View Content.';
+  render();
+  setTimeout(()=>{location.href='orders.html';},1200);
+}
+render();
 </script></body></html>
