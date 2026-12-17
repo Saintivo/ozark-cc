@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Shop - Ozark</title>
 <style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px;line-height:1.5}.balRow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}.balRow a{color:#fff}.balRow b{font-size:16px}input[type=text]{width:100%;padding:12px;border-radius:9px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none;margin-top:14px}.baseBtn{width:100%;padding:13px 12px;border:1px solid #2a2a2a;border-radius:9px;background:#101010;color:#fff;font-size:14px;text-align:left;cursor:pointer;margin-top:12px;display:flex;justify-content:space-between;align-items:center}.baseBtn span{color:#888}.filterBtn{width:100%;padding:12px;border-radius:9px;background:#101010;color:#fff;border:1px solid #2a2a2a;font-size:14px;cursor:pointer;margin-top:12px}.buyBtn{width:100%;padding:12px;border-radius:9px;background:#e8e8e8;color:#000;font-weight:700;border:none;cursor:pointer;margin-top:10px;font-size:14px}.buyBtn:disabled{opacity:.5}.selLine{color:#888;font-size:13px;margin-top:12px}.selLine b{color:#fff}.filtersBox{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:12px;display:none}.filtersBox label{display:block;font-size:13px;color:#aaa;margin:10px 0 5px}.filtersBox input{width:100%;padding:10px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:13.5px}.count{color:#888;font-size:13px;margin-top:18px}
-/* COMPACT TABLE - like you wanted, but for courses */
 .tableWrap{overflow-x:auto;margin-top:10px;border:1px solid #232323;border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:560px;font-size:13.5px}
-th{text-align:left;padding:10px 8px;color:#aaa;font-weight:600;font-size:12.5px;border-bottom:1px solid #232323;white-space:nowrap}
+table{width:100%;border-collapse:collapse;min-width:980px;font-size:13px}
+th{text-align:left;padding:10px 8px;color:#aaa;font-weight:600;font-size:12px;border-bottom:1px solid #232323;white-space:nowrap}
 td{padding:10px 8px;border-bottom:1px solid #141414;vertical-align:middle;white-space:nowrap}
 tr:last-child td{border-bottom:none}
 .check{width:16px;height:16px;accent-color:#e8e8e8;cursor:pointer}
@@ -21,16 +20,14 @@ tr:last-child td{border-bottom:none}
 <div class="wrap">
 <h1>Shop</h1><p class="sub">Pick a base, then shop listings.</p>
 <div class="balRow"><span>Balance: <b id="bal">0.00</b></span><a href="topup.html">Top Up &gt;</a></div>
-<input type="text" id="search" placeholder="Search course, code..." oninput="render()">
+<input type="text" id="search" placeholder="Search course, code, instructor..." oninput="render()">
 <button class="baseBtn" onclick="openBases()"><span id="baseLabel">US-TOP</span><span>v</span></button>
 <button class="filterBtn" onclick="toggleFilters()">Filters</button>
 <div class="filtersBox" id="filtersBox"><label>Max Price</label><input type="number" id="fMax" placeholder="ex: 50" oninput="render()"><button class="buyBtn" onclick="clearFilters()">Clear Filters</button></div>
-
 <p class="selLine"><span id="selText">0 selected</span> &nbsp; <b id="selTotal">Total: $0.00</b></p>
 <button class="buyBtn" id="buyBtn" onclick="buySelected()" disabled>Buy Selected (0)</button>
-
 <p class="count"><span id="resultCount">0</span> results - Showing <b id="showingBase">US-TOP</b> only</p>
-<div class="tableWrap"><table><thead><tr><th></th><th>Course</th><th>Code</th><th>Level</th><th>Price</th><th>Actions</th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="tableWrap"><table><thead><tr><th></th><th>Card Number</th><th>BIN</th><th>Brand</th><th>Type</th><th>Level</th><th>Issuer</th><th>Country</th><th>City</th><th>State</th><th>ZIP</th><th>Base</th><th>Price</th><th>Actions</th></tr></thead><tbody id="list"></tbody></table></div>
 <div id="empty" class="empty" style="display:none">No listings in this base yet.<br>Pick a different base from the button above.</div>
 <div id="infoBox" class="infoBox"></div>
 </div>
@@ -56,13 +53,12 @@ function render(){
 document.getElementById('bal').textContent=parseFloat(localStorage.getItem('ozark_bal_'+user)||'0').toFixed(2);
 document.getElementById('baseLabel').textContent=selectedBase;document.getElementById('showingBase').textContent=selectedBase;
 const q=(document.getElementById('search').value||'').toLowerCase();const fMax=parseFloat(document.getElementById('fMax').value||'');
-let list=getProducts().filter(p=>{if((p.base||'US-TOP')!==selectedBase)return false;if(Number(p.stock||0)<=0)return false;const hay=(p.name+' '+p.code+' '+p.desc).toLowerCase();if(q&&!hay.includes(q))return false;if(!isNaN(fMax)&&Number(p.price||0)>fMax)return false;return true;});
+let list=getProducts().filter(p=>{if((p.base||'US-TOP')!==selectedBase)return false;if(Number(p.stock||0)<=0)return false;const hay=(p.name+' '+p.code+' '+p.desc+' '+(p.category||'')+' '+(p.instructor||'')).toLowerCase();if(q&&!hay.includes(q))return false;if(!isNaN(fMax)&&Number(p.price||0)>fMax)return false;return true;});
 document.getElementById('resultCount').textContent=list.length;
 let total=0;list.forEach(p=>{if(selected.has(String(p.id)))total+=Number(p.price||0);});
 document.getElementById('selText').textContent=selected.size+' selected';document.getElementById('selTotal').textContent='Total: $'+total.toFixed(2);
 const bb=document.getElementById('buyBtn');bb.textContent='Buy Selected ('+selected.size+')';bb.disabled=!selected.size;
 document.getElementById('empty').style.display=list.length?'none':'block';
-// PUBLIC FIELDS ONLY - courseTitle / deliveryContent never rendered here
-document.getElementById('list').innerHTML=list.map(p=>'<tr><td><input class="check" type="checkbox" '+(selected.has(String(p.id))?'checked':'')+' onchange="toggleSelect(\''+p.id+'\',this.checked)"></td><td><span class="courseName" onclick="showInfo(\''+p.id+'\')">'+(p.name||'')+'</span></td><td>'+(p.code||'')+'</td><td><span class="pill">'+(p.level||p.desc||'Course')+'</span></td><td>$'+Number(p.price||0).toFixed(2)+'</td><td><button class="iconBtn" onclick="showInfo(\''+p.id+'\')">i</button> <button class="cartBtn" title="Add to cart" onclick="quickAdd(\''+p.id+'\')">🛒</button></td></tr>').join('');
+document.getElementById('list').innerHTML=list.map(p=>'<tr><td><input class="check" type="checkbox" '+(selected.has(String(p.id))?'checked':'')+' onchange="toggleSelect(\''+p.id+'\',this.checked)"></td><td><span class="courseName" onclick="showInfo(\''+p.id+'\')">'+(p.name||'')+'</span></td><td>'+(p.code||'')+'</td><td>'+(p.category||'-')+'</td><td><span class="pill">'+(p.level||'Course')+'</span></td><td>'+(p.duration||'-')+'</td><td>'+(p.lessons||'-')+'</td><td>'+(p.language||'-')+'</td><td>'+(p.instructor||'-')+'</td><td>'+(p.format||'-')+'</td><td>'+(p.rating||'-')+'</td><td>'+p.stock+'</td><td>$'+Number(p.price||0).toFixed(2)+'</td><td><button class="iconBtn" onclick="showInfo(\''+p.id+'\')">i</button> <button class="cartBtn" title="Add to cart" onclick="quickAdd(\''+p.id+'\')">🛒</button></td></tr>').join('');
 }render();
 </script></body></html>
