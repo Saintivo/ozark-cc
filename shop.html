@@ -1,128 +1,46 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Shop - Ozark</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px;line-height:1.5}.balRow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}.balRow a{color:#fff}.balRow b{font-size:16px}input[type=text]{width:100%;padding:12px;border-radius:9px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none;margin-top:14px}.baseBtn{width:100%;padding:13px 12px;border:1px solid #2a2a2a;border-radius:9px;background:#101010;color:#fff;font-size:14px;text-align:left;cursor:pointer;margin-top:12px;display:flex;justify-content:space-between;align-items:center}.baseBtn span{color:#888;font-size:14px}.btnRow{display:flex;gap:10px;margin-top:12px}.btnRow button{flex:1;padding:12px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer}.btnDark{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}.btnLight{background:#e8e8e8;color:#000;border:none}.filtersBox{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:12px;display:none}.filtersBox label{display:block;font-size:13px;color:#aaa;margin:10px 0 5px}.filtersBox select,.filtersBox input{width:100%;padding:10px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:13.5px}h3{font-size:18px;margin:20px 0 4px}.count{color:#888;font-size:13px}.card{border:1px solid #232323;border-radius:10px;padding:13px;margin-top:12px;font-size:13.5px;line-height:1.5}.card b{font-size:15px}.card small{color:#888}.cardTop{display:flex;gap:10px;align-items:flex-start}.cardTop input{margin-top:4px;width:18px;height:18px;flex-shrink:0}.price{font-size:15px;font-weight:700;margin-top:6px}.addBtn{margin-top:10px;padding:10px 14px;border:1px solid #2a2a2a;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:13px;cursor:pointer}.empty{text-align:center;color:#888;font-size:13.5px;padding:30px 10px;line-height:1.6}
-/* Base picker */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;overflow-y:auto}.sheet{max-width:560px;margin:20px auto;background:#0d0d0d;border:1px solid #232323;border-radius:14px;padding:18px}.sheet h2{font-size:20px;text-align:center}.closeBtn{float:right;background:none;border:none;color:#aaa;font-size:20px;cursor:pointer}.baseRow{padding:13px 10px;border-bottom:1px solid #141414;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14.5px}.baseRow small{color:#888;font-size:12.5px}.baseRow.active{color:#fff;font-weight:700}.check{color:#7ddb8a;font-weight:800}
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif}body{background:#080808;color:#e8e8e8}.topbar{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #1a1a1a;z-index:10}.topbarInner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}.topbarInner a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600}.topbarInner img{height:30px}.wrap{max-width:560px;margin:0 auto;padding:0 18px 40px}h1{font-size:30px;margin:18px 0 4px}.sub{color:#888;font-size:13.5px;line-height:1.5}.balRow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}.balRow a{color:#fff}.balRow b{font-size:16px}input[type=text]{width:100%;padding:12px;border-radius:9px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:14px;outline:none;margin-top:14px}.baseBtn{width:100%;padding:13px 12px;border:1px solid #2a2a2a;border-radius:9px;background:#101010;color:#fff;font-size:14px;text-align:left;cursor:pointer;margin-top:12px;display:flex;justify-content:space-between;align-items:center}.baseBtn span{color:#888}.btnRow{display:flex;gap:10px;margin-top:12px}.btnRow button{flex:1;padding:12px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer}.btnDark{background:#1a1a1a;color:#fff;border:1px solid #2a2a2a}.btnLight{background:#e8e8e8;color:#000;border:none}.filtersBox{border:1px solid #232323;border-radius:10px;padding:12px;margin-top:12px;display:none}.filtersBox label{display:block;font-size:13px;color:#aaa;margin:10px 0 5px}.filtersBox input{width:100%;padding:10px;border-radius:8px;border:1px solid #2a2a2a;background:#101010;color:#fff;font-size:13.5px}h3{font-size:18px;margin:20px 0 4px}.count{color:#888;font-size:13px}.card{border:1px solid #232323;border-radius:10px;padding:13px;margin-top:12px;font-size:13.5px;line-height:1.5}.card b{font-size:15px}.card small{color:#888}.cardTop{display:flex;gap:10px;align-items:flex-start}.cardTop input{margin-top:4px;width:18px;height:18px;flex-shrink:0}.price{font-size:15px;font-weight:700;margin-top:6px}.addBtn{margin-top:10px;padding:10px 14px;border:1px solid #2a2a2a;border-radius:8px;background:#e8e8e8;color:#000;font-weight:700;font-size:13px;cursor:pointer}.empty{text-align:center;color:#888;font-size:13.5px;padding:30px 10px;line-height:1.6}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;overflow-y:auto}.sheet{max-width:560px;margin:20px auto;background:#0d0d0d;border:1px solid #232323;border-radius:14px;padding:18px}.sheet h2{font-size:20px;text-align:center}.closeBtn{float:right;background:none;border:none;color:#aaa;font-size:20px;cursor:pointer}.baseRow{padding:13px 10px;border-bottom:1px solid #141414;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14.5px}.baseRow small{color:#888;font-size:12.5px}.baseRow.active{font-weight:700}.check{color:#7ddb8a;font-weight:800}
 </style></head>
 <body>
 <div class="topbar"><div class="topbarInner"><a href="index.html">&lt; Back</a><img src="logo.PNG"><a href="cart.html">Cart &gt;</a></div></div>
 <div class="wrap">
 <h1>Shop</h1><p class="sub">Pick a base, then shop listings. Tap the checkbox to select, then Buy Selected.</p>
 <div class="balRow"><span>Balance: <b id="bal">0.00</b></span><a href="topup.html">Top Up &gt;</a></div>
-
-<input type="text" id="search" placeholder="Search item, brand, color, material, designer..." oninput="render()">
-
-<!-- THE ONLY BASE PICKER - NO BASE CARDS BELOW ANYMORE -->
+<input type="text" id="search" placeholder="Search course, code..." oninput="render()">
 <button class="baseBtn" onclick="openBases()"><span id="baseLabel">US-TOP</span><span>v</span></button>
-
 <div class="btnRow"><button class="btnDark" onclick="toggleFilters()">Filters</button><button class="btnLight" onclick="buySelected()">Buy Selected (<span id="selCount">0</span>)</button></div>
-
-<div class="filtersBox" id="filtersBox">
-<label>Bin</label><input type="text" id="fBrand" placeholder="ex: brand name" oninput="render()">
-<label>Brand</label><input type="text" id="fColor" placeholder="ex: black" oninput="render()">
-<label>Banks</label><input type="text" id="fMaterial" placeholder="ex: cotton" oninput="render()">
-<label>State</label><input type="number" id="fMax" placeholder="ex: 50" oninput="render()">
-<button class="btnLight" style="width:100%;padding:11px;border-radius:8px;margin-top:12px" onclick="clearFilters()">Clear Filters</button>
-</div>
-
+<div class="filtersBox" id="filtersBox"><label>Max Price</label><input type="number" id="fMax" placeholder="ex: 50" oninput="render()"><button class="btnLight" style="width:100%;padding:11px;border-radius:8px;margin-top:12px;border:none" onclick="clearFilters()">Clear Filters</button></div>
 <h3>Listings</h3><p class="count"><span id="resultCount">0</span> results - Showing <b id="showingBase">US-TOP</b> only</p>
-<div id="list"></div>
-<div id="empty" class="empty" style="display:none">No listings in this base yet.<br>Pick a different base from the button above.</div>
+<div id="list"></div><div id="empty" class="empty" style="display:none">No listings in this base yet.<br>Pick a different base from the button above.</div>
 </div>
-
-<!-- ALL BASES PICKER -->
-<div class="overlay" id="baseOverlay" onclick="if(event.target===this)closeBases()"><div class="sheet">
-<button class="closeBtn" onclick="closeBases()">X</button>
-<h2>All Bases</h2>
-<p style="text-align:center;color:#888;font-size:13px;margin-top:6px">Tap a base to view only its listings.</p>
-<div id="baseList" style="margin-top:14px"></div>
-</div></div>
-
+<div class="overlay" id="baseOverlay" onclick="if(event.target===this)closeBases()"><div class="sheet"><button class="closeBtn" onclick="closeBases()">X</button><h2>All Bases</h2><p style="text-align:center;color:#888;font-size:13px;margin-top:6px">Tap a base to view only its listings.</p><div id="baseList" style="margin-top:14px"></div></div></div>
 <script>
 function getSession(){try{return JSON.parse(localStorage.getItem('ozark_session')||'null')}catch(e){return null}}
 const session=getSession();if(!session||!session.user)location.href='auth.html';
-const user=session.user;
-let lastActive=Date.now();
+const user=session.user;let lastActive=Date.now();
 function touch(){lastActive=Date.now();localStorage.setItem('ozark_last_active',String(lastActive));}
 ['click','touchstart','keydown','scroll','mousemove'].forEach(ev=>{document.addEventListener(ev,touch,{passive:true})});
 setInterval(()=>{if(Date.now()-lastActive>10*60*1000){localStorage.removeItem('ozark_session');location.href='auth.html';}},30000);touch();
-
-function getBases(){
-  try{
-    let b=JSON.parse(localStorage.getItem('ozark_bases')||'[]');
-    // Always include US-TOP first, then anything admin added
-    let names=b.map(x=>typeof x==='string'?x:(x.name||''));
-    if(!names.includes('US-TOP')) names=['US-TOP'].concat(names);
-    return names.filter(Boolean);
-  }catch(e){return ['US-TOP'];}
-}
+function getBases(){try{let b=JSON.parse(localStorage.getItem('ozark_bases')||'[]');let names=b.map(x=>typeof x==='string'?x:(x.name||''));if(!names.includes('US-TOP'))names=['US-TOP'].concat(names);return names.filter(Boolean);}catch(e){return ['US-TOP'];}}
 function getProducts(){try{return JSON.parse(localStorage.getItem('ozark_products')||'[]')}catch(e){return[]}}
 function getCart(){try{return JSON.parse(localStorage.getItem('ozark_cart')||'[]')}catch(e){return[]}}
-let selectedBase=localStorage.getItem('ozark_selected_base')||'US-TOP';
-let selected=new Set();
-
-function openBases(){
-  const bases=getBases();
-  const products=getProducts();
-  document.getElementById('baseList').innerHTML=bases.map(name=>{
-    const count=products.filter(p=>(p.base||'US-TOP')===name).reduce((a,p)=>a+Number(p.stock||0),0);
-    const isActive=name===selectedBase;
-    return '<div class="baseRow '+(isActive?'active':'')+'" onclick="pickBase(\''+name.replace(/'/g,"\\'")+'\')"><div><b>'+name+'</b><br><small>STOCK: '+count+'</small></div><span>'+(isActive?'<span class="check">✓</span>':'')+'</span></div>';
-  }).join('');
-  document.getElementById('baseOverlay').style.display='block';
-}
+let selectedBase=localStorage.getItem('ozark_selected_base')||'US-TOP';let selected=new Set();
+function openBases(){const bases=getBases();const products=getProducts();document.getElementById('baseList').innerHTML=bases.map(name=>{const count=products.filter(p=>(p.base||'US-TOP')===name).reduce((a,p)=>a+Number(p.stock||0),0);const isActive=name===selectedBase;return '<div class="baseRow '+(isActive?'active':'')+'" onclick="pickBase(\''+name.replace(/'/g,"\\'")+'\')"><div><b>'+name+'</b><br><small>STOCK: '+count+'</small></div><span>'+(isActive?'<span class="check">✓</span>':'')+'</span></div>';}).join('');document.getElementById('baseOverlay').style.display='block';}
 function closeBases(){document.getElementById('baseOverlay').style.display='none';}
-function pickBase(name){
-  selectedBase=name;
-  localStorage.setItem('ozark_selected_base',name);
-  selected.clear();
-  closeBases();
-  render();
-}
+function pickBase(name){selectedBase=name;localStorage.setItem('ozark_selected_base',name);selected.clear();closeBases();render();}
 function toggleFilters(){const b=document.getElementById('filtersBox');b.style.display=b.style.display==='block'?'none':'block';}
-function clearFilters(){['fBrand','fColor','fMaterial','fMax','search'].forEach(id=>document.getElementById(id).value='');render();}
-function toggleSelect(id,checked){
-  if(checked) selected.add(id); else selected.delete(id);
-  document.getElementById('selCount').textContent=selected.size;
-}
-function buySelected(){
-  if(!selected.size){alert('Select at least 1 item first.');return;}
-  const products=getProducts();
-  const cart=getCart();
-  products.filter(p=>selected.has(String(p.id))).forEach(p=>{
-    cart.push({id:p.id,name:p.name,size:p.size,brand:p.brand,color:p.color,material:p.material,designer:p.designer,owner:p.owner,base:p.base||'US-TOP',price:Number(p.price||0),qty:1,details:p.details||''});
-  });
-  localStorage.setItem('ozark_cart',JSON.stringify(cart));
-  location.href='cart.html';
-}
+function clearFilters(){document.getElementById('fMax').value='';document.getElementById('search').value='';render();}
+function toggleSelect(id,checked){if(checked)selected.add(id);else selected.delete(id);document.getElementById('selCount').textContent=selected.size;}
+function buySelected(){if(!selected.size){alert('Select at least 1 item first.');return;}const products=getProducts();const cart=getCart();products.filter(p=>selected.has(String(p.id))).forEach(p=>{cart.push({id:p.id,name:p.name,code:p.code,desc:p.desc,base:p.base||'US-TOP',price:Number(p.price||0),qty:1});});localStorage.setItem('ozark_cart',JSON.stringify(cart));location.href='cart.html';}
 function render(){
-  document.getElementById('bal').textContent=parseFloat(localStorage.getItem('ozark_bal_'+user)||'0').toFixed(2);
-  document.getElementById('baseLabel').textContent=selectedBase;
-  document.getElementById('showingBase').textContent=selectedBase;
-  const q=(document.getElementById('search').value||'').toLowerCase();
-  const fBrand=(document.getElementById('fBrand').value||'').toLowerCase();
-  const fColor=(document.getElementById('fColor').value||'').toLowerCase();
-  const fMaterial=(document.getElementById('fMaterial').value||'').toLowerCase();
-  const fMax=parseFloat(document.getElementById('fMax').value||'');
-  let list=getProducts().filter(p=>{
-    // ONLY show listings for the selected base
-    if((p.base||'US-TOP')!==selectedBase) return false;
-    if(Number(p.stock||0)<=0) return false;
-    const hay=(p.name+' '+p.brand+' '+p.color+' '+p.material+' '+p.designer+' '+p.owner).toLowerCase();
-    if(q && !hay.includes(q)) return false;
-    if(fBrand && !(p.brand||'').toLowerCase().includes(fBrand)) return false;
-    if(fColor && !(p.color||'').toLowerCase().includes(fColor)) return false;
-    if(fMaterial && !(p.material||'').toLowerCase().includes(fMaterial)) return false;
-    if(!isNaN(fMax) && Number(p.price||0)>fMax) return false;
-    return true;
-  });
-  document.getElementById('resultCount').textContent=list.length;
-  document.getElementById('selCount').textContent=selected.size;
-  const box=document.getElementById('list');
-  document.getElementById('empty').style.display=list.length?'none':'block';
-  box.innerHTML=list.map(p=>{
-    return '<div class="card"><div class="cardTop"><input type="checkbox" '+(selected.has(String(p.id))?'checked':'')+' onchange="toggleSelect(\''+p.id+'\',this.checked)"><div><b>'+(p.name||'Item')+'</b><br><small>'+(p.size?'Size: '+p.size+' | ':'')+(p.brand?'Brand: '+p.brand+' | ':'')+(p.color?'Color: '+p.color+' | ':'')+(p.material?'Material: '+p.material:'')+'</small><br><small>'+(p.designer?'Designer: '+p.designer+' | ':'')+(p.owner?'Brand Owner: '+p.owner:'')+'</small><br><div class="price">$'+Number(p.price||0).toFixed(2)+' - Stock: '+p.stock+'</div><button class="addBtn" onclick="toggleSelect(\''+p.id+'\',true);buySelected()">Add to Cart</button></div></div></div>';
-  }).join('');
-}
-render();
+document.getElementById('bal').textContent=parseFloat(localStorage.getItem('ozark_bal_'+user)||'0').toFixed(2);
+document.getElementById('baseLabel').textContent=selectedBase;document.getElementById('showingBase').textContent=selectedBase;
+const q=(document.getElementById('search').value||'').toLowerCase();const fMax=parseFloat(document.getElementById('fMax').value||'');
+let list=getProducts().filter(p=>{if((p.base||'US-TOP')!==selectedBase)return false;if(Number(p.stock||0)<=0)return false;const hay=(p.name+' '+p.code+' '+p.desc).toLowerCase();if(q&&!hay.includes(q))return false;if(!isNaN(fMax)&&Number(p.price||0)>fMax)return false;return true;});
+document.getElementById('resultCount').textContent=list.length;document.getElementById('selCount').textContent=selected.size;
+const box=document.getElementById('list');document.getElementById('empty').style.display=list.length?'none':'block';
+// PUBLIC LOOK ONLY - deliveryContent is NEVER rendered here
+box.innerHTML=list.map(p=>{return '<div class="card"><div class="cardTop"><input type="checkbox" '+(selected.has(String(p.id))?'checked':'')+' onchange="toggleSelect(\''+p.id+'\',this.checked)"><div><b>'+(p.name||'Item')+'</b> | '+(p.code||'')+' | $'+Number(p.price||0).toFixed(2)+' | STOCK: '+p.stock+'<br><small>'+(p.desc||'')+'</small><br><div class="price">Base: '+(p.base||'US-TOP')+'</div><button class="addBtn" onclick="toggleSelect(\''+p.id+'\',true);buySelected()">Add to Cart</button></div></div></div>';}).join('');
+}render();
 </script></body></html>
